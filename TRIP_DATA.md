@@ -16,50 +16,67 @@ trips automatically. Link directly to one trip with `./?trip=<id>`.
 | `dates` | object | `start` and `end` dates, inclusive. Supply both when known, including for a single-day trip. |
 | `places` | array of strings | Main destinations in travel order. |
 | `summary` | string | Short introduction for the overview. |
+| `coverBackground` | string | Optional site-relative SVG path for art behind the cover text. |
+| `emblem` | string | Optional site-relative SVG path for a small mark centered on the cover. |
 | `photos` | array of photo objects | One record per image used anywhere in the trip. |
 | `featuredPhotoIds` | array of strings | Photo IDs in trip-carousel order. The first can serve as the trip-list cover. |
 | `flights` | array of flight objects | One object per flight leg. |
+| `trains` | array of train objects | One object per rail leg to display as a train ticket. |
 | `stays` | array of stay objects | One object per stay, even when it spans several days. |
-| `transport` | array of items | Trains, transfers, car hire, and other ground transport. |
+| `transport` | array of items | General ground transport notes, such as transfers, car hire, or rail plans without ticket details. |
 | `checklist` | array of items | Packing, bookings still to make, or other things to check. |
 | `notes` | array of items | Trip-wide advice or memories. |
 
 ## Days and activities
 
 - Each day needs a `title`. Optional fields are `date` (`YYYY-MM-DD`),
+  `mainCity` (one city or town to show on the collapsed day card),
   `places` (array of strings), `activities` (array of items), `notes` (one
   string), `swapGroup` (a short identifier shared by interchangeable days),
   and `photoIds` (an ordered array of photo IDs for the day).
+- For a day with several stops, choose its main activity or overnight base as
+  `mainCity` and keep the full route in `places`. The card uses the first place
+  when `mainCity` is omitted.
 - Keep days and activities in display order. Day numbers come from the array
   position. If the date is unknown, omit it and let the page show “Day 1”,
   “Day 2”, and so on. A dated trip can include a day with only a title.
 - Each item needs a `title`. Optional fields are `details` (one string),
   `status` (see below), and `url` (public HTTPS link). A day activity may also
-  have a local `time` (`HH:MM`) and a `flightId` or `stayId` pointing to an
+  have a local `time` (`HH:MM`) and a `flightId`, `trainId`, or `stayId` pointing to an
   entry in the same trip. Give check-in and checkout distinct activity titles
   when both reference the same stay.
+- A day activity may use `period` for a broad time such as `"傍晚"`. When a
+  linked flight supplies the time, use `flightEvent: "departure"` or
+  `"arrival"` to pick the relevant endpoint. A linked train uses its departure
+  time by default or its arrival time with `trainEvent: "arrival"`. The activity
+  inherits the train's status unless it has its own. An explicit `time` takes priority.
 - Give interchangeable days the same `swapGroup`. Keep one provisional plan on
   each day and explain the condition in `notes`. When the dates are settled,
   move the plans to their actual days and remove the marker.
 
-## Flights and stays
+## Flights, trains, and stays
 
 | Record | Required fields | Optional fields |
 |---|---|---|
 | Flight | `id`, `departure`, `arrival`. Each endpoint needs an `airport` (IATA code). | `airline`, `flightNumber`, `status`, `notes`. Each endpoint can carry its own `date` and `time`. |
-| Stay | `id`, `name`. | `address`, `checkIn`, `checkOut`, `status`, `url` (hotel or public listing), `notes`. |
+| Train | `id`, `departure`, `arrival`. Each endpoint needs a `station` (its official name). | `operator`, `trainNumber`, `direction` (short ticket-stub label, e.g. `"去程"`), `status`, `notes`. Each endpoint can carry a translated `stationLabel` and its own `date` and `time`. |
+| Stay | `id`, `name`. | `city` (shown on the room key), `address`, `checkIn`, `checkOut`, `status`, `url` (hotel or public listing), `notes`. |
 
-Use distinct IDs within each list. Flight dates and times are local to the
-respective airports. Record both dates when known, especially for overnight
-flights. Hotel checkout is the departure date, so the number of nights is the
-difference between `checkIn` and `checkOut`. Activities that reference a flight
-or stay should describe the action and use the referenced record for its details.
+Use distinct IDs within each list. Flight and train dates and times are local to
+the respective airports and stations. Record both dates when known, especially
+for overnight journeys. Hotel checkout is the departure date, so the number of
+nights is the difference between `checkIn` and `checkOut`. Activities that reference
+a flight, train, or stay should describe the action and link to that record.
 
 Use `status: "confirmed"` on bookings or plans that are explicitly confirmed
 and `status: "tentative"` on open decisions. Leave the field out when the
 source gives no status or when it does not apply to a past event.
 
 ## Photos
+
+Put cover artwork in the same `assets/trips/<trip-id>/` folder as photos. Each
+cover artwork field is optional. Keep the title, dates, and places in their
+regular text fields so the template can lay them out on any screen.
 
 Store web-sized image files in `assets/trips/<trip-id>/`, using descriptive
 filenames such as `casablanca-seafront.webp`. Set `src` relative to the site's
@@ -120,11 +137,12 @@ using this example as the full itinerary.
       "days": [
         {
           "date": "2026-12-26",
+          "mainCity": "卡萨布兰卡",
           "title": "初到大西洋海岸",
           "places": ["卡萨布兰卡", "拉巴特"],
           "photoIds": ["casablanca-seafront"],
           "activities": [
-            { "title": "飞抵卡萨布兰卡", "flightId": "outbound" },
+            { "title": "飞抵卡萨布兰卡", "flightId": "outbound", "flightEvent": "arrival" },
             { "title": "参观哈桑二世清真寺", "status": "tentative" },
             { "title": "抵达拉巴特并入住", "stayId": "rabat-riad" }
           ],

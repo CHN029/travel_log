@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="dunhuang-title">
+  <title id="dunhuang-title">甘肃旅行徽记：莲花藻井</title>
+  <defs>
+          <path id="gansu-ceiling-petal" d="M60 18C69 23 77 34 60 49 43 34 51 23 60 18Z"/>
+        </defs>
+  <g id="gansu-ceiling-symbol">
+          <path d="m60 3 19 14 23 1 1 23 14 19-14 19-1 23-23 1-19 14-19-14-23-1-1-23L3 60l14-19 1-23 23-1Z" fill="#274d4e" stroke="#d7a550" stroke-width="2"/>
+          <circle cx="60" cy="60" r="45" fill="#b46046" stroke="#f0cd88" stroke-width="2"/>
+          <g fill="#e4ae61"><use href="#gansu-ceiling-petal"/><use href="#gansu-ceiling-petal" transform="rotate(90 60 60)"/><use href="#gansu-ceiling-petal" transform="rotate(180 60 60)"/><use href="#gansu-ceiling-petal" transform="rotate(270 60 60)"/></g>
+          <g fill="#4a8173" stroke="#f0cd88" stroke-width="1"><use href="#gansu-ceiling-petal" transform="rotate(45 60 60)"/><use href="#gansu-ceiling-petal" transform="rotate(135 60 60)"/><use href="#gansu-ceiling-petal" transform="rotate(225 60 60)"/><use href="#gansu-ceiling-petal" transform="rotate(315 60 60)"/></g>
+          <circle cx="60" cy="60" r="14" fill="#f2d896" stroke="#274d4e" stroke-width="3"/>
+          <path d="m60 51 3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#a34e3c"/>
+        </g>
+</svg>

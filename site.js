@@ -2,6 +2,7 @@ const app = document.querySelector("#app");
 const params = new URLSearchParams(location.search);
 const labels = { planned: "计划中", completed: "已完成", confirmed: "已确认", tentative: "待确认" };
 const dateFormat = new Intl.DateTimeFormat("zh-CN", { dateStyle: "long", timeZone: "UTC" });
+const weekdayFormat = new Intl.DateTimeFormat("zh-CN", { weekday: "short", timeZone: "UTC" });
 
 function node(tag, value = "", className = "") {
   const element = document.createElement(tag);
@@ -32,19 +33,25 @@ function tripUrl(id) {
   return "./?trip=" + encodeURIComponent(id);
 }
 
-function photo(trip, id) {
-  const image = trip.photos?.find(photo => photo.id === id);
-  if (!image) return;
-  const url = new URL(image.src, document.baseURI);
+function assetUrl(src) {
+  if (!src) return;
+  const url = new URL(src, document.baseURI);
   if (url.origin !== location.origin ||
       !url.pathname.startsWith(new URL("./assets/", document.baseURI).pathname)) return;
+  return url.href;
+}
+
+function photo(trip, id, { showCaption = true } = {}) {
+  const image = trip.photos?.find(photo => photo.id === id);
+  const url = assetUrl(image?.src);
+  if (!url) return;
   const figure = node("figure");
   const img = node("img");
-  img.src = url.href;
+  img.src = url;
   img.alt = image.alt;
   img.loading = "lazy";
   figure.append(img);
-  text(figure, "figcaption", image.caption);
+  if (showCaption) text(figure, "figcaption", image.caption);
   return figure;
 }
 
@@ -74,18 +81,37 @@ function gallery(parent, trip, ids = [], featured = false) {
 }
 
 function list(container, trips) {
-  const main = node("main", "", "wrap");
-  main.append(node("h1", "旅行日志"));
-  const grid = node("div", "", "grid");
+  const main = node("main", "", "notebook trip-index");
+  const header = node("header", "", "index-heading");
+  header.append(node("h1", "旅行日志"));
+  main.append(header);
+  const grid = node("div", "", "trip-shelf");
   for (const trip of trips) {
-    const card = node("article", "", "card");
-    const cover = photo(trip, trip.featuredPhotoIds?.[0]);
-    if (cover) card.append(cover);
-    const title = node("h2");
-    title.append(link(trip.title, tripUrl(trip.id)));
-    card.append(title);
-    text(card, "p", dateRange(trip.dates?.start, trip.dates?.end), "meta");
-    text(card, "p", trip.summary);
+    const card = link("", tripUrl(trip.id));
+    card.className = "trip-entry";
+    const title = node("h2", trip.title);
+    title.id = "trip-title-" + trip.id;
+    card.setAttribute("aria-labelledby", title.id);
+    const art = node("div", "", "trip-entry-art");
+    const cover = photo(trip, trip.featuredPhotoIds?.[0], { showCaption: false });
+    if (cover) art.append(cover);
+    const stamp = node("div", "", "trip-entry-stamp");
+    const emblem = assetUrl(trip.emblem);
+    if (emblem) {
+      const mark = node("img", "", "trip-entry-emblem");
+      mark.src = emblem;
+      mark.alt = "";
+      stamp.append(mark);
+    } else {
+      const mark = node("span", "旅", "trip-entry-emblem trip-entry-default");
+      mark.setAttribute("aria-hidden", "true");
+      stamp.append(mark);
+    }
+    const copy = node("div", "", "trip-entry-copy");
+    copy.append(title);
+    text(copy, "p", dateRange(trip.dates?.start, trip.dates?.end), "trip-entry-dates");
+    art.append(stamp, copy);
+    card.append(art);
     grid.append(card);
   }
   if (!trips.length) grid.append(node("p", "暂无旅行记录。"));
@@ -101,30 +127,71 @@ function section(main, id, label) {
   return area;
 }
 
-function itemList(parent, items = [], trip) {
+function itemList(parent, items = [], { trip, timeline = false } = {}) {
   if (!items.length) return;
-  const list = node("ul", "", "items");
+  const list = timeline ? node("ol", "", "day-timeline") : node("ul", "", "items");
   for (const item of items) {
     const row = node("li");
-    const title = [item.time, item.title].filter(Boolean).join(" ");
+    const entry = timeline ? node("div", "", "timeline-entry") : row;
+    const train = item.trainId && trip?.trains?.find(train => train.id === item.trainId);
+    if (timeline) {
+      const flight = trip?.flights?.find(flight => flight.id === item.flightId);
+      const time = item.time || flight?.[item.flightEvent]?.time
+        || train?.[item.trainEvent ?? "departure"]?.time;
+      const marker = node(time ? "time" : "span", time || item.period || "", "timeline-when");
+      if (time) marker.dateTime = time;
+      row.append(marker, entry);
+    }
+    const title = timeline ? item.title : [item.time, item.title].filter(Boolean).join(" ");
     const target = item.flightId ? "#flight-" + item.flightId :
+      item.trainId ? "#train-" + item.trainId :
       item.stayId ? "#stay-" + item.stayId : "";
-    if (target && trip) row.append(link(title, target));
-    else row.append(node("strong", title));
-    if (labels[item.status]) row.append(node("span", labels[item.status], "badge " + item.status));
-    if (item.url && /^https:\/\//i.test(item.url)) row.append(" ", link("详情", item.url));
-    text(row, "p", item.details);
+    if (target && trip) entry.append(link(title, target));
+    else entry.append(node("strong", title));
+    const status = item.status ?? train?.status;
+    if (labels[status]) entry.append(node("span", labels[status], "badge " + status));
+    if (item.url && /^https:\/\//i.test(item.url)) entry.append(" ", link("详情", item.url));
+    text(entry, "p", item.details);
     list.append(row);
   }
   parent.append(list);
 }
 
-function endpoint(point) {
-  return [point.airport, date(point.date), point.time].filter(Boolean).join(" · ");
-}
+function preparation(main, trip, transportInTicket) {
+  const transport = transportInTicket ? [] : trip.transport ?? [];
+  const checklist = trip.checklist ?? [];
+  const notes = trip.notes ?? [];
+  if (!transport.length && !checklist.length && !notes.length) return;
 
-function route(flight) {
-  return flight.departure.airport + " → " + flight.arrival.airport;
+  const heading = section(main, "practical", "出行准备");
+  const sheet = node("div", "", "prep-sheet");
+  const columns = node("div", "", "prep-columns");
+  if (transport.length) {
+    const routes = node("div", "", "prep-routes");
+    routes.append(node("h3", "交通安排"));
+    itemList(routes, transport, { timeline: true });
+    columns.append(routes);
+  }
+  if (checklist.length) {
+    const lists = node("div", "", "prep-lists");
+    for (const [title, items] of [
+      ["待确认", checklist.filter(item => item.status === "tentative")],
+      ["随身清单", checklist.filter(item => item.status !== "tentative")]
+    ]) {
+      if (!items.length) continue;
+      lists.append(node("h3", title));
+      itemList(lists, items);
+    }
+    columns.append(lists);
+  }
+  if (columns.childElementCount) sheet.append(columns);
+  if (notes.length) {
+    const margin = node("div", "", "prep-notes");
+    margin.append(node("h3", "旅途备注"));
+    itemList(margin, notes);
+    sheet.append(margin);
+  }
+  heading.append(sheet);
 }
 
 function nights(stay) {
@@ -133,156 +200,230 @@ function nights(stay) {
   return count > 0 ? count + " 晚" : "";
 }
 
-function overview(main, trip) {
-  const area = section(main, "overview", "行程概览");
-  const columns = node("div", "", "grid");
-  const dayCard = node("article", "", "card");
-  const dayList = node("ol", "", "items");
-  trip.days.forEach((day, index) => {
-    const row = node("li");
-    row.append(link([date(day.date), day.title].filter(Boolean).join(" · "), "#day-" + (index + 1)));
-    dayList.append(row);
-  });
-  dayCard.append(node("h3", trip.days.length + " 天"), dayList);
-  columns.append(dayCard);
+function dateLabel(value) {
+  const label = node("time", value.slice(5).replace("-", "."));
+  label.dateTime = value;
+  return label;
+}
 
-  const details = node("article", "", "card");
-  if (trip.flights?.length) {
-    details.append(node("h3", "航班"));
-    for (const flight of trip.flights) {
-      const times = [flight.departure.time, flight.arrival.time].filter(Boolean);
-      details.append(link(route(flight) + (times.length ? " · " + times.join(" → ") : ""), "#flight-" + flight.id));
+function ticketEndpoint(label, point) {
+  const endpoint = node("div", "", "boarding-endpoint");
+  endpoint.append(node("span", label, "card-kicker"));
+  if (point.station) {
+    endpoint.append(node("strong", point.stationLabel || point.station, "station-name"));
+  } else {
+    endpoint.append(node("strong", point.airport, "airport-code"));
+  }
+  endpoint.append(node("span", point.time || "时间未填写", "flight-time"));
+  if (point.stationLabel) text(endpoint, "small", point.station, "station-original");
+  text(endpoint, "small", date(point.date));
+  return endpoint;
+}
+
+function boardingPass(leg, mode) {
+  const isTrain = mode === "train";
+  const pass = node("article", "", isTrain ? "boarding-pass train-ticket" : "boarding-pass");
+  pass.id = mode + "-" + leg.id;
+  const body = node("div", "", "boarding-main");
+  const band = node("div", "", "boarding-band");
+  band.append(node("strong", isTrain ? "火车票" : "登机牌"));
+  const service = isTrain ? [leg.operator, leg.trainNumber] : [leg.airline, leg.flightNumber];
+  text(band, "span", service.filter(Boolean).join(" · "));
+  const route = node("div", "", "boarding-route");
+  const icon = node("span", isTrain ? "🚆" : "✈", "route-icon");
+  icon.setAttribute("aria-hidden", "true");
+  route.append(ticketEndpoint(isTrain ? "出发" : "起飞", leg.departure), icon, ticketEndpoint("抵达", leg.arrival));
+  body.append(band, route);
+  text(body, "p", [labels[leg.status], leg.notes].filter(Boolean).join(" · "), "pass-note");
+
+  const stub = node("div", "", "boarding-stub");
+  const stubLabel = isTrain ? leg.direction || "铁路" : leg.departure.airport + " → " + leg.arrival.airport;
+  stub.append(node("strong", stubLabel));
+  if (leg.departure.date) stub.append(dateLabel(leg.departure.date));
+  const bars = node("span", "", "stub-print");
+  bars.setAttribute("aria-hidden", "true");
+  stub.append(bars);
+  pass.append(body, stub);
+  return pass;
+}
+
+function roomKey(stay) {
+  const card = node("article", "", "room-key");
+  card.id = "stay-" + stay.id;
+  const face = node("div", "", "key-face");
+  const chip = node("span", "", "key-chip");
+  chip.setAttribute("aria-hidden", "true");
+  face.append(node("span", stay.city ? "房卡 · " + stay.city : "房卡", "card-kicker"), chip, node("h3", stay.name));
+  const sleeve = node("div", "", "key-sleeve");
+  const top = node("div", "", "key-sleeve-top");
+  text(top, "span", labels[stay.status], "badge " + stay.status);
+  text(top, "strong", nights(stay));
+  if (top.childElementCount) sleeve.append(top);
+  const dates = node("div", "", "key-dates");
+  for (const [label, value] of [["入住", stay.checkIn], ["退房", stay.checkOut]]) {
+    if (!value) continue;
+    const field = node("div");
+    field.append(node("span", label, "card-kicker"), dateLabel(value));
+    dates.append(field);
+  }
+  if (dates.childElementCount) sleeve.append(dates);
+  text(sleeve, "address", stay.address);
+  text(sleeve, "p", stay.notes);
+  const links = node("div", "", "key-links");
+  if (stay.url && /^https:\/\//i.test(stay.url)) links.append(link("住宿详情", stay.url));
+  if (stay.address) {
+    links.append(link("打开地图", "https://www.google.com/maps/search/?api=1&query=" +
+      encodeURIComponent(stay.name + " " + stay.address)));
+  }
+  if (links.childElementCount) sleeve.append(links);
+  card.append(face);
+  if (sleeve.childElementCount) card.append(sleeve);
+  return card;
+}
+
+function ticket(parent, id, label, caption, content) {
+  const entry = node("details", "", "ticket");
+  entry.id = id;
+  entry.open = true;
+  const summary = node("summary");
+  const heading = node("span", "", "ticket-label");
+  heading.append(node("strong", label));
+  text(heading, "span", caption, "ticket-caption");
+  summary.append(heading);
+  entry.append(summary, content);
+  parent.append(entry);
+}
+
+function openTripAnchor() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target || !target.closest(".notebook")) return;
+  for (let ancestor = target; ancestor; ancestor = ancestor.parentElement) {
+    if (ancestor instanceof HTMLDetailsElement) ancestor.open = true;
+  }
+  target.scrollIntoView();
+}
+
+window.addEventListener("hashchange", openTripAnchor);
+
+function decorateCover(header, trip) {
+  const artwork = [
+    ["cover-wash", assetUrl(trip.coverBackground)],
+    ["cover-emblem", assetUrl(trip.emblem)]
+  ].filter(([, url]) => url);
+  if (artwork.length) {
+    header.classList.add("illustrated-cover");
+    for (const [style, url] of artwork) {
+      const image = node("img", "", style);
+      image.src = url;
+      image.alt = "";
+      header.append(image);
     }
+    return;
   }
-  if (trip.stays?.length) {
-    details.append(node("h3", "住宿"));
-    for (const stay of trip.stays) {
-      details.append(link([stay.name, nights(stay)].filter(Boolean).join(" · "), "#stay-" + stay.id));
-    }
+  const coverPhoto = photo(trip, trip.featuredPhotoIds?.[0]);
+  const postcard = coverPhoto || node("figure");
+  postcard.classList.add("postcard");
+  if (!coverPhoto) {
+    const art = node("div", "", "postcard-art");
+    art.setAttribute("aria-hidden", "true");
+    art.append(node("span"));
+    postcard.append(art);
+    text(postcard, "figcaption", trip.places?.at(-1) || trip.title);
   }
-  const groups = new Map();
-  trip.days.forEach((day, index) => {
-    if (!day.swapGroup) return;
-    if (!groups.has(day.swapGroup)) groups.set(day.swapGroup, []);
-    groups.get(day.swapGroup).push({ day, index });
-  });
-  if (groups.size) {
-    details.append(node("h3", "可互换的行程"));
-    for (const group of groups.values()) {
-      const row = node("p");
-      for (const { day, index } of group) {
-        if (row.childNodes.length) row.append(" / ");
-        row.append(link(date(day.date) || "第 " + (index + 1) + " 天", "#day-" + (index + 1)));
-      }
-      details.append(row);
-    }
-  }
-  const pending = [
-    ...(trip.checklist ?? []),
-    ...(trip.transport ?? []),
-    ...(trip.notes ?? []),
-    ...trip.days.flatMap(day => day.activities ?? []),
-    ...(trip.flights ?? []).map(flight => ({ title: route(flight), status: flight.status })),
-    ...(trip.stays ?? []).map(stay => ({ title: stay.name, status: stay.status }))
-  ].filter(item => item.status === "tentative");
-  if (pending.length) {
-    details.append(node("h3", "待确认"));
-    text(details, "p", [...new Set(pending.map(item => item.title))].join(" · "));
-  }
-  if (details.childNodes.length) columns.append(details);
-  area.append(columns);
+  header.append(postcard);
 }
 
 function renderTrip(container, trip) {
   document.title = trip.title + " · 旅行日志";
-  const header = node("header");
-  const hero = node("div", "", "wrap hero");
-  hero.append(link("旅行日志", "./"), node("h1", trip.title));
-  text(hero, "p", [dateRange(trip.dates?.start, trip.dates?.end), labels[trip.status]].filter(Boolean).join(" · "));
-  text(hero, "p", trip.places?.join(" · "));
-  text(hero, "p", trip.summary);
-  header.append(hero);
-  const main = node("main", "", "wrap");
+  const main = node("main", "", "notebook");
+  const header = node("header", "", "notebook-cover");
+  const title = node("div", "", "notebook-title");
+  title.append(link("‹ 旅行日志", "./"), node("h1", trip.title));
+  text(title, "p", dateRange(trip.dates?.start, trip.dates?.end), "date-stamp");
+  text(title, "p", trip.places?.join(" · "), "cover-route");
+  text(title, "p", trip.summary, "cover-summary");
+  header.append(title);
+  decorateCover(header, trip);
+  main.append(header);
   gallery(main, trip, trip.featuredPhotoIds, true);
 
-  const nav = node("nav");
-  nav.setAttribute("aria-label", "行程导航");
-  const practical = [trip.transport, trip.checklist, trip.notes].some(items => items?.length);
-  for (const [id, label, show] of [
-    ["overview", "概览", true], ["flights", "航班", trip.flights?.length],
-    ["plan", "逐日行程", true], ["stays", "住宿", trip.stays?.length],
-    ["practical", "出行准备", practical]
-  ]) {
-    if (show) nav.append(link(label, "#" + id));
+  const tickets = node("div", "", "ticket-row");
+  const transportInTicket = !trip.flights?.length && !trip.trains?.length && trip.transport?.length;
+  if (transportInTicket) {
+    const transport = node("div", "", "ticket-content");
+    itemList(transport, trip.transport);
+    ticket(tickets, "transport", "交通", trip.transport.length + " 段", transport);
   }
-  main.append(nav);
-  overview(main, trip);
 
   if (trip.flights?.length) {
-    const grid = node("div", "", "grid");
-    for (const flight of trip.flights) {
-      const card = node("article", "", "card");
-      card.id = "flight-" + flight.id;
-      card.append(node("h3", route(flight)));
-      text(card, "p", [flight.airline, flight.flightNumber, labels[flight.status]].filter(Boolean).join(" · "), "meta");
-      card.append(node("p", "起飞 · " + endpoint(flight.departure)), node("p", "抵达 · " + endpoint(flight.arrival)));
-      text(card, "p", flight.notes);
-      grid.append(card);
-    }
-    section(main, "flights", "航班").append(grid);
+    const passes = node("div", "", "boarding-stack");
+    passes.id = "flights";
+    passes.setAttribute("role", "region");
+    passes.setAttribute("aria-label", "机票");
+    passes.append(...trip.flights.map(flight => boardingPass(flight, "flight")));
+    tickets.append(passes);
   }
 
-  const plan = section(main, "plan", "逐日行程");
-  trip.days.forEach((day, index) => {
-    const card = node("article", "", day.swapGroup ? "card day flexible" : "card day");
-    card.id = "day-" + (index + 1);
-    text(card, "p", date(day.date) || "第 " + (index + 1) + " 天", "meta");
-    card.append(node("h3", day.title));
-    text(card, "p", day.places?.join(" · "), "meta");
-    if (day.swapGroup) card.append(node("span", "日期可互换", "badge"));
-    text(card, "p", day.notes);
-    itemList(card, day.activities, trip);
-    gallery(card, trip, day.photoIds);
-    plan.append(card);
-  });
+  if (trip.trains?.length) {
+    const passes = node("div", "", "boarding-stack");
+    passes.id = "trains";
+    passes.setAttribute("role", "region");
+    passes.setAttribute("aria-label", "火车票");
+    passes.append(...trip.trains.map(train => boardingPass(train, "train")));
+    tickets.append(passes);
+  }
 
   if (trip.stays?.length) {
-    const grid = node("div", "", "grid");
-    for (const stay of trip.stays) {
-      const card = node("article", "", "card");
-      card.id = "stay-" + stay.id;
-      card.append(node("h3", stay.name));
-      if (labels[stay.status]) card.append(node("span", labels[stay.status], "badge " + stay.status));
-      text(card, "p", [dateRange(stay.checkIn, stay.checkOut), nights(stay)].filter(Boolean).join(" · "), "meta");
-      text(card, "address", stay.address);
-      text(card, "p", stay.notes);
-      if (stay.url && /^https:\/\//i.test(stay.url)) card.append(link("住宿详情", stay.url));
-      if (stay.address) {
-        card.append(" ", link("打开地图", "https://www.google.com/maps/search/?api=1&query=" +
-          encodeURIComponent(stay.name + " " + stay.address)));
-      }
-      grid.append(card);
-    }
-    section(main, "stays", "住宿").append(grid);
+    const keys = node("div", "", "key-stack");
+    keys.id = "stays";
+    keys.setAttribute("role", "region");
+    keys.setAttribute("aria-label", "住宿");
+    keys.append(...trip.stays.map(roomKey));
+    tickets.append(keys);
   }
 
-  if (practical) {
-    const grid = node("div", "", "grid");
-    for (const [title, items] of [["交通", trip.transport], ["清单", trip.checklist], ["备注", trip.notes]]) {
-      if (!items?.length) continue;
-      const card = node("article", "", "card");
-      card.append(node("h3", title));
-      itemList(card, items);
-      grid.append(card);
+  if (tickets.childElementCount) main.append(tickets);
+
+  const plan = section(main, "plan", "逐日行程");
+  plan.firstElementChild.append(node("span", trip.days.length + " 天", "day-count"));
+  trip.days.forEach((day, index) => {
+    const dayNumber = index + 1;
+    const entry = node("details", "", "day");
+    entry.id = "day-" + dayNumber;
+    const summary = node("summary");
+    const heading = node("span", "", "day-label");
+    const stamp = node(day.date ? "time" : "span", "", "day-stamp");
+    if (day.date) {
+      stamp.dateTime = day.date;
+      const month = Number(day.date.slice(5, 7)) + " 月";
+      const weekday = weekdayFormat.format(new Date(day.date + "T00:00:00Z"));
+      stamp.append(node("span", month + " · " + weekday), node("b", day.date.slice(8)));
+    } else {
+      stamp.append(node("span", "旅行日"), node("b", String(dayNumber)));
     }
-    section(main, "practical", "出行准备").append(grid);
-  }
-  container.replaceChildren(header, main);
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    heading.append(stamp, node("strong", day.title, "day-title"));
+    text(heading, "span", day.mainCity || day.places?.[0], "day-city");
+    summary.append(heading);
+    const body = node("div", "", "day-body");
+    text(body, "p", day.places?.join(" · "), "meta");
+    itemList(body, day.activities, { trip, timeline: true });
+    if (day.notes) {
+      const note = node("aside", "", "day-note");
+      note.append(node("strong", "当天备注"), node("p", day.notes));
+      body.append(note);
+    }
+    gallery(body, trip, day.photoIds);
+    entry.append(summary, body);
+    plan.append(entry);
+  });
+
+  preparation(main, trip, transportInTicket);
+  container.replaceChildren(main);
+  openTripAnchor();
 }
 
 try {
-  const response = await fetch("./trips.json");
+  const response = await fetch("./trips.json", { cache: "no-cache" });
   if (!response.ok) throw new Error("Trip data request failed");
   const { trips } = await response.json();
   if (!Array.isArray(trips)) throw new Error("Missing trips array");

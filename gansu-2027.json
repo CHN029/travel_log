@@ -1,0 +1,354 @@
+{
+  "trips": [
+    {
+      "id": "gansu-2027",
+      "emblem": "assets/trips/gansu-2027/emblem.svg",
+      "title": "甘肃河西走廊",
+      "status": "planned",
+      "dates": {
+        "start": "2027-05-20",
+        "end": "2027-06-03"
+      },
+      "places": [
+        "兰州",
+        "张掖",
+        "敦煌"
+      ],
+      "summary": "从兰州沿河西走廊一路向西，留一整天看甘肃省博物馆，再慢慢走过张掖的丹霞和敦煌的石窟、沙漠。",
+      "days": [
+        {
+          "date": "2027-05-20",
+          "mainCity": "兰州",
+          "title": "飞抵兰州",
+          "places": [
+            "苏州",
+            "上海",
+            "兰州"
+          ],
+          "activities": [
+            {
+              "title": "从苏州前往上海"
+            },
+            {
+              "title": "从上海飞往兰州"
+            },
+            {
+              "title": "入住休息"
+            },
+            {
+              "title": "看黄河夜景、吃牛肉面"
+            }
+          ]
+        },
+        {
+          "date": "2027-05-21",
+          "mainCity": "兰州",
+          "title": "甘肃省博物馆",
+          "places": [
+            "兰州"
+          ],
+          "activities": [
+            {
+              "title": "留一整天参观甘肃省博物馆"
+            },
+            {
+              "title": "傍晚自由活动"
+            }
+          ]
+        },
+        {
+          "date": "2027-05-22",
+          "mainCity": "兰州",
+          "title": "中山桥、白塔山与黄河",
+          "places": [
+            "兰州"
+          ],
+          "activities": [
+            {
+              "title": "中山桥"
+            },
+            {
+              "title": "白塔山"
+            },
+            {
+              "title": "黄河沿岸散步"
+            },
+            {
+              "title": "老城区与兰州美食"
+            }
+          ]
+        },
+        {
+          "date": "2027-05-23",
+          "mainCity": "兰州",
+          "title": "简牍博物馆与五泉山",
+          "places": [
+            "兰州"
+          ],
+          "activities": [
+            {
+              "title": "甘肃简牍博物馆"
+            },
+            {
+              "title": "五泉山"
+            },
+            {
+              "title": "市区自由活动"
+            }
+          ]
+        },
+        {
+          "date": "2027-05-24",
+          "mainCity": "兰州",
+          "title": "炳灵寺石窟或兰州自由活动",
+          "places": [
+            "兰州"
+          ],
+          "activities": [
+            {
+              "title": "炳灵寺石窟一日游",
+              "status": "tentative",
+              "details": "可选，视交通和体力决定。"
+            }
+          ]
+        },
+        {
+          "date": "2027-05-25",
+          "mainCity": "张掖",
+          "title": "傍晚高铁去张掖",
+          "places": [
+            "兰州",
+            "张掖"
+          ],
+          "activities": [
+            {
+              "title": "兰州自由活动、休息"
+            },
+            {
+              "title": "傍晚乘高铁前往张掖",
+              "status": "tentative",
+              "details": "车次待定。"
+            }
+          ]
+        },
+        {
+          "date": "2027-05-26",
+          "mainCity": "张掖",
+          "title": "大佛寺与七彩丹霞",
+          "places": [
+            "张掖"
+          ],
+          "activities": [
+            {
+              "title": "大佛寺"
+            },
+            {
+              "title": "七彩丹霞"
+            },
+            {
+              "title": "丹霞日落"
+            }
+          ]
+        },
+        {
+          "date": "2027-05-27",
+          "mainCity": "张掖",
+          "title": "马蹄寺石窟",
+          "places": [
+            "张掖"
+          ],
+          "activities": [
+            {
+              "title": "马蹄寺石窟"
+            },
+            {
+              "title": "包车往返市区",
+              "status": "tentative"
+            }
+          ]
+        },
+        {
+          "date": "2027-05-28",
+          "mainCity": "张掖",
+          "title": "冰沟丹霞或天气机动",
+          "places": [
+            "张掖"
+          ],
+          "activities": [
+            {
+              "title": "冰沟丹霞",
+              "status": "tentative",
+              "details": "视光线和天气调整，也可留在张掖休息。"
+            }
+          ]
+        },
+        {
+          "date": "2027-05-29",
+          "mainCity": "敦煌",
+          "title": "从张掖转往敦煌",
+          "places": [
+            "张掖",
+            "敦煌"
+          ],
+          "activities": [
+            {
+              "title": "前往敦煌",
+              "status": "tentative",
+              "details": "列车或包车衔接待确认。"
+            },
+            {
+              "title": "嘉峪关停靠",
+              "status": "tentative",
+              "details": "可选，不安排在嘉峪关过夜。"
+            },
+            {
+              "title": "入住敦煌"
+            }
+          ]
+        },
+        {
+          "date": "2027-05-30",
+          "mainCity": "敦煌",
+          "title": "莫高窟",
+          "places": [
+            "敦煌"
+          ],
+          "activities": [
+            {
+              "title": "重点参观莫高窟"
+            },
+            {
+              "title": "傍晚逛敦煌市区"
+            }
+          ]
+        },
+        {
+          "date": "2027-05-31",
+          "mainCity": "敦煌",
+          "title": "敦煌博物馆与鸣沙山月牙泉",
+          "places": [
+            "敦煌"
+          ],
+          "activities": [
+            {
+              "title": "敦煌博物馆"
+            },
+            {
+              "title": "市区自由活动"
+            },
+            {
+              "title": "鸣沙山月牙泉看日落"
+            }
+          ]
+        },
+        {
+          "date": "2027-06-01",
+          "mainCity": "敦煌",
+          "title": "玉门关与雅丹",
+          "places": [
+            "敦煌"
+          ],
+          "activities": [
+            {
+              "title": "玉门关"
+            },
+            {
+              "title": "雅丹地貌"
+            },
+            {
+              "title": "包车走敦煌西线",
+              "status": "tentative"
+            }
+          ]
+        },
+        {
+          "date": "2027-06-02",
+          "mainCity": "敦煌",
+          "title": "敦煌自由活动",
+          "places": [
+            "敦煌"
+          ],
+          "activities": [
+            {
+              "title": "补充参观或休息"
+            },
+            {
+              "title": "整理行李"
+            }
+          ]
+        },
+        {
+          "date": "2027-06-03",
+          "mainCity": "敦煌",
+          "title": "飞回上海，再回苏州",
+          "places": [
+            "敦煌",
+            "上海",
+            "苏州"
+          ],
+          "activities": [
+            {
+              "title": "从敦煌飞往上海",
+              "status": "tentative",
+              "details": "航线、机场与航班待确认。"
+            },
+            {
+              "title": "从上海返回苏州"
+            }
+          ]
+        }
+      ],
+      "transport": [
+        {
+          "title": "上海 → 兰州航班",
+          "details": "计划 5 月 20 日飞往兰州，出发机场、航班号与时间待确认。",
+          "status": "tentative"
+        },
+        {
+          "title": "兰州 → 张掖高铁",
+          "details": "5 月 25 日优先选择傍晚出发。",
+          "status": "tentative"
+        },
+        {
+          "title": "张掖 → 敦煌",
+          "details": "5 月 29 日确认铁路或包车方案，并按衔接决定是否停靠嘉峪关。",
+          "status": "tentative"
+        },
+        {
+          "title": "敦煌 → 上海航班",
+          "details": "计划 6 月 3 日飞回上海，再前往苏州。航线与班次待确认。",
+          "status": "tentative"
+        }
+      ],
+      "checklist": [
+        {
+          "title": "核对国内航班和城际列车",
+          "status": "tentative"
+        },
+        {
+          "title": "确认甘肃省博物馆及莫高窟的预约规则",
+          "status": "tentative"
+        },
+        {
+          "title": "确定炳灵寺、马蹄寺、丹霞和敦煌西线的交通",
+          "details": "按需选择带司机的包车或当地小团。",
+          "status": "tentative"
+        },
+        {
+          "title": "确认兰州、张掖和敦煌的住宿",
+          "status": "tentative"
+        }
+      ],
+      "notes": [
+        {
+          "title": "行程范围",
+          "details": "此文件仅记录 5 月 20 日至 6 月 3 日的甘肃段。6 月 4 日至 5 日留在长三角缓冲，原计划 6 月 6 日从上海飞回荷兰。"
+        },
+        {
+          "title": "丹霞天气机动",
+          "details": "将丹霞观赏安排留给光线和天气较好的一天。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="cover-wash" viewBox="0 0 760 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <style>.corner{opacity:.24}#morocco-quiet-corner path{fill:none;stroke:#91412e;stroke-width:.8}.land-wash{fill:#7d9a83;opacity:.09}.land-line{fill:none;stroke:#7d9a83;stroke-width:1;opacity:.3}</style>
+      <defs>
+        <pattern id="morocco-quiet-corner" width="72" height="72" patternUnits="userSpaceOnUse">
+          <path d="m36 8 7 19 21 9-21 7-7 21-8-21-20-7 20-9Z M36 17l19 19-19 19-19-19Z M0 0l17 17m55-17L55 17M0 72l17-17m55 17L55 55"/>
+        </pattern>
+        <linearGradient id="morocco-quiet-fade">
+          <stop offset="0" stop-color="white" stop-opacity="0"/>
+          <stop offset=".43" stop-color="white" stop-opacity=".25"/>
+          <stop offset="1" stop-color="white"/>
+        </linearGradient>
+        <mask id="morocco-quiet-mask">
+          <path fill="url(#morocco-quiet-fade)" d="M512 0h248v119H512z"/>
+        </mask>
+      </defs>
+      <path class="corner" fill="url(#morocco-quiet-corner)" mask="url(#morocco-quiet-mask)" d="M512 0h248v119H512z"/>
+      <path class="land-wash" d="M428 250v-4c54-21 81-38 119-64 23-16 49-20 71-7 11 7 20 18 35 20 34 3 65-42 107-51v106z"/>
+      <path class="land-line" d="M464 250c43-14 74-31 114-57 21-13 42-9 68 3 41 20 69-22 114-39M529 250c43-14 79-46 109-35 47 17 76-20 122-37"/>
+    </svg>
