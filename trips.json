@@ -1,0 +1,337 @@
+{
+  "trips": [
+    {
+      "id": "morocco-2026",
+      "title": "慢游摩洛哥",
+      "status": "planned",
+      "dates": {
+        "start": "2026-12-26",
+        "end": "2027-01-01"
+      },
+      "places": [
+        "卡萨布兰卡",
+        "拉巴特",
+        "马拉喀什"
+      ],
+      "summary": "沿着大西洋海岸走进老城与红土庭院，再挑一个晴天去高阿特拉斯山脉。",
+      "days": [
+        {
+          "date": "2026-12-26",
+          "title": "初到大西洋海岸",
+          "places": [
+            "卡萨布兰卡",
+            "拉巴特"
+          ],
+          "activities": [
+            {
+              "title": "飞抵卡萨布兰卡",
+              "flightId": "outbound"
+            },
+            {
+              "title": "哈桑二世清真寺"
+            },
+            {
+              "title": "海滨散步"
+            },
+            {
+              "title": "晚间火车赴拉巴特"
+            },
+            {
+              "title": "入住拉巴特庭院旅馆",
+              "stayId": "rabat-riad"
+            }
+          ],
+          "notes": "11:50 落地后进市区。时间充裕的话，试着赶上哈桑二世清真寺的冬季末场室内导览。若来不及，就看看建筑外观、沿海散步，再去拉巴特。"
+        },
+        {
+          "date": "2026-12-27",
+          "title": "城堡、花园与河畔",
+          "places": [
+            "拉巴特"
+          ],
+          "activities": [
+            {
+              "title": "哈桑塔"
+            },
+            {
+              "title": "穆罕默德五世陵墓"
+            },
+            {
+              "title": "乌达雅堡"
+            },
+            {
+              "title": "安达卢西亚花园"
+            },
+            {
+              "title": "老城"
+            }
+          ],
+          "notes": "从哈桑塔和陵墓逛到乌达雅堡的蓝白小巷，再沿布雷格雷格河散步。"
+        },
+        {
+          "date": "2026-12-28",
+          "title": "探访古迹，再南下",
+          "places": [
+            "拉巴特",
+            "马拉喀什"
+          ],
+          "activities": [
+            {
+              "title": "舍拉古城（Chellah）"
+            },
+            {
+              "title": "萨累（可选）"
+            },
+            {
+              "title": "直达火车 · 约 4 小时"
+            },
+            {
+              "title": "入住马拉喀什庭院旅馆",
+              "stayId": "marrakech-riad"
+            }
+          ],
+          "notes": "退房后参观舍拉古城遗址。有余裕再过河去萨累，之后取背包，下午或傍晚搭直达火车赴马拉喀什入住。"
+        },
+        {
+          "date": "2026-12-29",
+          "title": "老城建筑与市集",
+          "places": [
+            "马拉喀什或伊姆利尔"
+          ],
+          "swapGroup": "imlil-weather",
+          "activities": [
+            {
+              "title": "本优素福经学院"
+            },
+            {
+              "title": "传统市集"
+            },
+            {
+              "title": "黄昏的德吉玛广场"
+            }
+          ],
+          "notes": "12 月 29 日和 30 日选天气更好的一天去伊姆利尔。留在马拉喀什的那天，逛老城北部的建筑和手工艺市集。"
+        },
+        {
+          "date": "2026-12-30",
+          "title": "伊姆利尔山谷一日游",
+          "places": [
+            "高阿特拉斯山脉或马拉喀什"
+          ],
+          "swapGroup": "imlil-weather",
+          "activities": [
+            {
+              "title": "伊姆利尔（Imlil）"
+            },
+            {
+              "title": "阿鲁姆德村（Aroumd）"
+            },
+            {
+              "title": "当地向导"
+            },
+            {
+              "title": "冬季保暖衣物"
+            }
+          ],
+          "notes": "考虑包车或参加小团。在向导带领下走 2–3 小时的轻徒步路线，在山村吃午饭。如 29 日能见度和路况更好，就交换两天的行程。"
+        },
+        {
+          "date": "2026-12-31",
+          "title": "宫殿与跨年夜",
+          "places": [
+            "马拉喀什"
+          ],
+          "activities": [
+            {
+              "title": "巴伊亚宫"
+            },
+            {
+              "title": "萨阿德王朝陵墓"
+            },
+            {
+              "title": "巴迪宫"
+            },
+            {
+              "title": "跨年晚餐"
+            }
+          ],
+          "notes": "慢逛老城南部，留点时间体验传统浴场或在屋顶露台歇一歇。跨年晚餐建议提前订位。"
+        },
+        {
+          "date": "2027-01-01",
+          "title": "清晨返程",
+          "places": [
+            "马拉喀什",
+            "阿姆斯特丹"
+          ],
+          "activities": [
+            {
+              "title": "飞回阿姆斯特丹",
+              "flightId": "return"
+            }
+          ],
+          "notes": "拟约 05:30 在车辆能到达的最近地点上车。航班 08:50 从马拉喀什起飞，13:45 抵达阿姆斯特丹。"
+        }
+      ],
+      "flights": [
+        {
+          "id": "outbound",
+          "airline": "Transavia",
+          "departure": {
+            "airport": "AMS",
+            "date": "2026-12-26"
+          },
+          "arrival": {
+            "airport": "CMN",
+            "date": "2026-12-26",
+            "time": "11:50"
+          },
+          "notes": "直飞 · 去程起飞时间及航班号待确认"
+        },
+        {
+          "id": "return",
+          "airline": "Transavia",
+          "departure": {
+            "airport": "RAK",
+            "date": "2027-01-01",
+            "time": "08:50"
+          },
+          "arrival": {
+            "airport": "AMS",
+            "date": "2027-01-01",
+            "time": "13:45"
+          },
+          "notes": "直飞 · 需安排清晨送机"
+        }
+      ],
+      "stays": [
+        {
+          "id": "rabat-riad",
+          "name": "Riad el Wazania",
+          "address": "Rue Sidi Fateh, Rabat Medina, 10030 Rabat, Morocco",
+          "checkIn": "2026-12-26",
+          "checkOut": "2026-12-28",
+          "status": "confirmed",
+          "url": "https://www.booking.com/hotel/ma/riad-el-wazania.en-gb.html"
+        },
+        {
+          "id": "marrakech-riad",
+          "name": "Riad La Gazelle du Sud",
+          "address": "N° 11 Derb Azzouz, Mouassine Medina, Marrakech 40000, Morocco",
+          "checkIn": "2026-12-28",
+          "checkOut": "2027-01-01",
+          "status": "confirmed",
+          "url": "https://www.booking.com/hotel/ma/riad-la-gazelle-du-sud-marrakech.en-gb.html"
+        }
+      ],
+      "transport": [
+        {
+          "title": "卡萨布兰卡机场 → 市区",
+          "details": "预留 60–90 分钟办理入境手续和前往市区。清真寺参观按抵达时间调整。"
+        },
+        {
+          "title": "卡萨布兰卡 → 拉巴特",
+          "details": "计划搭乘晚间 ONCF 火车，确定当天路线后再选上车站。"
+        },
+        {
+          "title": "拉巴特 → 马拉喀什",
+          "details": "直达火车约 4 小时。确认时刻后，选下午或傍晚合适的班次。"
+        },
+        {
+          "title": "马拉喀什 → 伊姆利尔",
+          "details": "考虑小团或包车，请当地向导同行。单程车程约 1.5–2 小时。"
+        },
+        {
+          "title": "旅馆 → 马拉喀什机场",
+          "details": "请旅馆安排约 05:30 的送机，并确认老城里的上车地点。"
+        }
+      ],
+      "checklist": [
+        {
+          "title": "航班号和去程起飞时间",
+          "status": "tentative"
+        },
+        {
+          "title": "12 月 26 日前往拉巴特的 ONCF 火车",
+          "status": "tentative"
+        },
+        {
+          "title": "12 月 28 日前往马拉喀什的直达火车",
+          "status": "tentative"
+        },
+        {
+          "title": "可灵活改期的伊姆利尔向导或一日团",
+          "status": "tentative"
+        },
+        {
+          "title": "跨年晚餐",
+          "status": "tentative"
+        },
+        {
+          "title": "1 月 1 日清晨送机",
+          "status": "tentative"
+        },
+        {
+          "title": "护照、预订确认单、旅行保险"
+        },
+        {
+          "title": "座位下软背包，最大 40 × 30 × 20 厘米"
+        },
+        {
+          "title": "一件保暖中层和一件防风防雨外套"
+        },
+        {
+          "title": "舒适防滑的鞋"
+        },
+        {
+          "title": "去伊姆利尔用的薄手套、毛线帽和太阳镜"
+        },
+        {
+          "title": "旅行装洗漱用品和常用药"
+        },
+        {
+          "title": "留意插座类型，多数地方可用 C 型或 E 型"
+        },
+        {
+          "title": "离线地图、eSIM 或漫游套餐、充电宝"
+        },
+        {
+          "title": "少量摩洛哥迪拉姆现金，用于小额消费"
+        },
+        {
+          "title": "背包留出约两成空间"
+        }
+      ],
+      "notes": [
+        {
+          "title": "伊姆利尔怎么择日",
+          "details": "提前 48–72 小时查看山间预报和通行信息。29 日与 30 日择一天去伊姆利尔，另一天留在城里。请当地向导根据积雪和结冰情况选路线。"
+        },
+        {
+          "title": "伊姆利尔参考时间",
+          "details": "08:30 从马拉喀什出发 · 10:00 抵达伊姆利尔 · 10:30 向导带队走山谷 · 13:00 山村午餐 · 16:00 启程返回 · 17:30 马拉喀什"
+        },
+        {
+          "title": "12 月 27 日",
+          "details": "开始留意高阿特拉斯山脉天气预报。"
+        },
+        {
+          "title": "12 月 28 日",
+          "details": "向行程方询问道路、积雪及步道情况。"
+        },
+        {
+          "title": "12 月 29 日或 30 日",
+          "details": "选天气更好的一天去伊姆利尔，保留互换安排。"
+        },
+        {
+          "title": "交通",
+          "details": "火车班次、景点开放时间和山区路况待确认，临近出发时再查。"
+        },
+        {
+          "title": "山区天气",
+          "details": "安排山谷轻徒步。若步道结冰，听从向导建议，缩短路线。"
+        }
+      ]
+    }
+  ]
+}
