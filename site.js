@@ -117,22 +117,10 @@ function list(container, trips) {
       const cover = photo(trip, trip.featuredPhotoIds?.[0], { showCaption: false });
       if (cover) art.append(cover);
     }
-    const stamp = node("div", "", "trip-entry-stamp");
-    const emblem = assetUrl(trip.emblem);
-    if (emblem) {
-      const mark = node("img", "", "trip-entry-emblem");
-      mark.src = emblem;
-      mark.alt = "";
-      stamp.append(mark);
-    } else {
-      const mark = node("span", "旅", "trip-entry-emblem trip-entry-default");
-      mark.setAttribute("aria-hidden", "true");
-      stamp.append(mark);
-    }
     const copy = node("div", "", "trip-entry-copy");
     copy.append(title);
     text(copy, "p", dateRange(trip.dates?.start, trip.dates?.end), "trip-entry-dates");
-    art.append(stamp, copy);
+    art.append(copy);
     card.append(art);
     grid.append(card);
   }
@@ -334,31 +322,29 @@ function openTripAnchor() {
 window.addEventListener("hashchange", openTripAnchor);
 
 function decorateCover(header, trip) {
-  const artwork = [
-    ["cover-wash", assetUrl(trip.coverBackground)],
-    ["cover-emblem", assetUrl(trip.emblem)]
-  ].filter(([, url]) => url);
-  if (artwork.length) {
+  const background = assetUrl(trip.coverBackground);
+  if (background) {
     header.classList.add("illustrated-cover");
-    for (const [style, url] of artwork) {
-      const image = node("img", "", style);
-      image.src = url;
-      image.alt = "";
-      header.append(image);
-    }
+    const wash = node("img", "", "cover-wash");
+    wash.src = background;
+    wash.alt = "";
+    header.append(wash);
+  }
+  const artwork = assetUrl(trip.postcardArtwork);
+  if (artwork) {
+    const image = node("img", "", "cover-illustration");
+    image.src = artwork;
+    image.alt = "";
+    header.append(image);
     return;
   }
-  const coverPhoto = photo(trip, trip.featuredPhotoIds?.[0]);
-  const postcard = coverPhoto || node("figure");
-  postcard.classList.add("postcard");
-  if (!coverPhoto) {
-    const art = node("div", "", "postcard-art");
-    art.setAttribute("aria-hidden", "true");
-    art.append(node("span"));
-    postcard.append(art);
-    text(postcard, "figcaption", trip.places?.at(-1) || trip.title);
+  if (!background) {
+    const coverPhoto = photo(trip, trip.featuredPhotoIds?.[0]);
+    if (coverPhoto) {
+      coverPhoto.classList.add("postcard");
+      header.append(coverPhoto);
+    }
   }
-  header.append(postcard);
 }
 
 function renderTrip(container, trip) {

@@ -1,7 +1,8 @@
 # Trip emblem guide
 
-Each trip can have one emblem. The site uses the same SVG in the
-trip header and inside the postage stamp on the home-page postcard.
+Each trip can keep one emblem in its data. The current site uses
+[postcard artwork](TRIP_POSTCARDS.md) on the home page and trip headers.
+The dimensions below describe the postage-stamp layout.
 
 ## Asset specification
 
@@ -21,8 +22,6 @@ browser font size.
 | Placement | Approximate emblem width | What to check |
 |---|---:|---|
 | Home-page postage stamp | 43–74 CSS px inside the paper edge | The motif is recognizable at the smallest size and has room around it. |
-| Trip header on mobile | 56–80 CSS px | The motif reads clearly next to the title. |
-| Trip header above the mobile breakpoint | 55–90 CSS px | The silhouette looks balanced on the page background or cover artwork. |
 
 ## Design and export
 
@@ -59,6 +58,4 @@ under the repository name on GitHub Pages. Cover backgrounds and photos use
 their own fields. See the [trip data guide](TRIP_DATA.md) for the rest of the
 trip object.
 
-Open the home page and the trip page at desktop and phone widths. Check that
-the SVG loads in both places, the edge of the artwork stays inside the stamp,
-and the motif remains legible over the trip's cover background if it has one.
+Preview the SVG at about 44 × 44 px to check the margins and legibility.

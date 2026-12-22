@@ -1,9 +1,8 @@
 # Trip postcard artwork guide
 
-Postcard artwork is the illustration behind the title, dates, and postage
-stamp on a trip’s home-page card. The site draws those elements separately.
-See the [trip emblem guide](TRIP_EMBLEMS.md) for the stamp artwork and the
-[trip data guide](TRIP_DATA.md) for photos and other trip fields.
+Postcard artwork is the illustration above the title and dates on a trip’s
+home-page card. It also appears beside the title in the trip header.
+See the [trip data guide](TRIP_DATA.md) for photos and other trip fields.
 
 ## Generate the artwork
 
@@ -17,8 +16,8 @@ See the [trip emblem guide](TRIP_EMBLEMS.md) for the stamp artwork and the
    architectural details legible as shapes at postcard size.
 3. Use a landscape **3:2** canvas. Put the subject near the center, aiming for
    about half the canvas width and two-fifths of its height. Leave warm-white
-   paper around the subject, with room for the stamp at the top right and
-   the title and dates at the bottom. The card crops the canvas slightly.
+   paper around the subject, with space below it for the title and dates.
+   The card crops the canvas slightly.
 4. Leave lettering and decoration to the site. Keep the image free of names,
    dates, borders, a painted stamp, and a full-bleed sky or background.
 
@@ -42,9 +41,9 @@ can serve as the style reference while establishing the paper and brushwork.
 - Export as WebP, around **1100 px wide**, with a descriptive filename such as
   `louvre-night-paper.webp`. Put the export in `assets/trips/<trip-id>/`.
 - Add the relative path to `postcardArtwork` on the trip in `trips.json`.
-  This field supplies the home card’s artwork. With the field omitted, the
-  card can use the first featured photo. The emblem and the trip’s photo
-  gallery use their own fields.
+  This field supplies the artwork for the home card and trip header. With
+  the field omitted, the first featured photo can fill those placements.
+  The emblem and the trip’s photo gallery use their own fields.
 
 ```json
 {
@@ -53,6 +52,6 @@ can serve as the style reference while establishing the paper and brushwork.
 }
 ```
 
-Open the home page at phone and desktop widths. Check that the entire main
-subject reads at card size, that the stamp and title have breathing room,
-and that the card still opens the correct trip.
+Open the home page and the trip page at phone and desktop widths. Check that
+the subject reads at both sizes, the title and dates have breathing room,
+and the home card opens the correct trip.
