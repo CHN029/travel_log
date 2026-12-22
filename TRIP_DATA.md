@@ -59,7 +59,7 @@ trips automatically. Link directly to one trip with `./?trip=<id>`.
 | Record | Required fields | Optional fields |
 |---|---|---|
 | Flight | `id`, `departure`, `arrival`. Each endpoint needs an `airport` (IATA code). | `airline`, `flightNumber`, `status`, `notes`. Each endpoint can carry its own `date` and `time`. |
-| Train | `id`, `departure`, `arrival`. Each endpoint needs a `station` (its official name). | `operator`, `trainNumber`, `direction` (short ticket-stub label, e.g. `"去程"`), `status`, `notes`. Each endpoint can carry a translated `stationLabel` and its own `date` and `time`. |
+| Train | `id`, `departure`, `arrival`. Each endpoint needs a `station` (its official name). | `operator`, `trainNumber`, `direction` (short ticket heading label, e.g. `"去程"`), `status`, `notes`. Each endpoint can carry a translated `stationLabel` and its own `date` and `time`. |
 | Stay | `id`, `name`. | `city` (shown on the room key), `address`, `checkIn`, `checkOut`, `status`, `url` (hotel or public listing), `notes`. |
 
 Use distinct IDs within each list. Flight and train dates and times are local to
@@ -120,7 +120,7 @@ using this example as the full itinerary.
   "trips": [
     {
       "id": "morocco-2026",
-      "title": "慢游摩洛哥",
+      "title": "摩洛哥",
       "status": "planned",
       "dates": { "start": "2026-12-26", "end": "2027-01-01" },
       "places": ["卡萨布兰卡", "拉巴特", "马拉喀什"],

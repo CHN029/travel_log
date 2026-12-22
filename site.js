@@ -83,7 +83,14 @@ function gallery(parent, trip, ids = [], featured = false) {
 function list(container, trips) {
   const main = node("main", "", "notebook trip-index");
   const header = node("header", "", "index-heading");
-  header.append(node("h1", "旅行日志"));
+  const heading = node("h1");
+  const wordmark = node("img", "", "site-wordmark");
+  wordmark.src = "assets/wordmark.svg";
+  wordmark.alt = "任意东西";
+  wordmark.width = 116;
+  wordmark.height = 119;
+  heading.append(wordmark);
+  header.append(heading);
   main.append(header);
   const grid = node("div", "", "trip-shelf");
   for (const trip of trips) {
@@ -226,7 +233,8 @@ function boardingPass(leg, mode) {
   pass.id = mode + "-" + leg.id;
   const body = node("div", "", "boarding-main");
   const band = node("div", "", "boarding-band");
-  band.append(node("strong", isTrain ? "火车票" : "登机牌"));
+  const ticketLabel = isTrain ? ["火车票", leg.direction].filter(Boolean).join(" · ") : "登机牌";
+  band.append(node("strong", ticketLabel));
   const service = isTrain ? [leg.operator, leg.trainNumber] : [leg.airline, leg.flightNumber];
   text(band, "span", service.filter(Boolean).join(" · "));
   const route = node("div", "", "boarding-route");
@@ -237,12 +245,9 @@ function boardingPass(leg, mode) {
   text(body, "p", [labels[leg.status], leg.notes].filter(Boolean).join(" · "), "pass-note");
 
   const stub = node("div", "", "boarding-stub");
-  const stubLabel = isTrain ? leg.direction || "铁路" : leg.departure.airport + " → " + leg.arrival.airport;
-  stub.append(node("strong", stubLabel));
+  stub.setAttribute("aria-hidden", "true");
   if (leg.departure.date) stub.append(dateLabel(leg.departure.date));
-  const bars = node("span", "", "stub-print");
-  bars.setAttribute("aria-hidden", "true");
-  stub.append(bars);
+  stub.append(node("span", "", "stub-print"));
   pass.append(body, stub);
   return pass;
 }
@@ -334,11 +339,11 @@ function decorateCover(header, trip) {
 }
 
 function renderTrip(container, trip) {
-  document.title = trip.title + " · 旅行日志";
+  document.title = trip.title + " · 任意东西";
   const main = node("main", "", "notebook");
   const header = node("header", "", "notebook-cover");
   const title = node("div", "", "notebook-title");
-  title.append(link("‹ 旅行日志", "./"), node("h1", trip.title));
+  title.append(node("h1", trip.title));
   text(title, "p", dateRange(trip.dates?.start, trip.dates?.end), "date-stamp");
   text(title, "p", trip.places?.join(" · "), "cover-route");
   text(title, "p", trip.summary, "cover-summary");
