@@ -3,7 +3,9 @@
 This guide defines the format for generating trip data for the travel log. The
 site reads `trips.json` at the repository root. It contains one `trips` array
 with one object per trip, whether upcoming or past. The home page lists the
-trips automatically. Link directly to one trip with `./?trip=<id>`.
+trips by start date, newest first. If only an end date is supplied, the site
+sorts by that date. Undated trips follow dated trips. Link directly to one trip
+with `./?trip=<id>`.
 
 ## Trip
 
@@ -12,18 +14,16 @@ trips automatically. Link directly to one trip with `./?trip=<id>`.
 | `id` | string, required | Unique, stable URL identifier, for example `morocco-2026`. Use lowercase ASCII letters, numbers, and hyphens. Keep it when the title changes. |
 | `title` | string, required | Display title. Use the language requested for the trip. |
 | `days` | array of day objects, required | At least one day, in trip order. |
-| `status` | string | `planned` for an upcoming trip or `completed` for a past one. |
-| `dates` | object | `start` and `end` dates, inclusive. Supply both when known, including for a single-day trip. |
+| `status` | string | `planned` for an upcoming trip or `completed` for a past one. When the end date is absent, `completed` hides the trip preparation section. |
+| `dates` | object | `start` and `end` dates, inclusive. Supply both when known, including for a single-day trip. Trip preparation is hidden after the end date. |
 | `places` | array of strings | Main destinations in travel order. |
 | `summary` | string | Short introduction for the overview. |
 | `coverBackground` | string | Optional site-relative SVG path for art behind the cover text. |
-| `emblem` | string | Optional site-relative SVG path for a small mark centered on the cover. |
+| `emblem` | string | Optional site-relative SVG path used in the trip header and the home-page postage stamp. See the [trip emblem guide](TRIP_EMBLEMS.md). |
 | `photos` | array of photo objects | One record per image used anywhere in the trip. |
 | `featuredPhotoIds` | array of strings | Photo IDs in trip-carousel order. The first can serve as the trip-list cover. |
-| `flights` | array of flight objects | One object per flight leg. |
-| `trains` | array of train objects | One object per rail leg to display as a train ticket. |
 | `stays` | array of stay objects | One object per stay, even when it spans several days. |
-| `transport` | array of items | General ground transport notes, such as transfers, car hire, or rail plans without ticket details. |
+| `transport` | array of ticket objects or items | Use `mode` for flight, train, and ferry tickets. Leave it out for general notes such as transfers or car hire. |
 | `checklist` | array of items | Packing, bookings still to make, or other things to check. |
 | `notes` | array of items | Trip-wide advice or memories. |
 
@@ -42,31 +42,33 @@ trips automatically. Link directly to one trip with `./?trip=<id>`.
   “Day 2”, and so on. A dated trip can include a day with only a title.
 - Each item needs a `title`. Optional fields are `details` (one string),
   `status` (see below), and `url` (public HTTPS link). A day activity may also
-  have a local `time` (`HH:MM`) and a `flightId`, `trainId`, or `stayId` pointing to an
+  have a local `time` (`HH:MM`) and a `transportId` or `stayId` pointing to an
   entry in the same trip. Give check-in and checkout distinct activity titles
   when both reference the same stay.
-- A day activity may use `period` for a broad time such as `"傍晚"`. When a
-  linked flight supplies the time, use `flightEvent: "departure"` or
-  `"arrival"` to pick the relevant endpoint. A linked train uses its departure
-  time by default or its arrival time with `trainEvent: "arrival"`. The activity
-  inherits the train's status unless it has its own. An explicit `time` takes priority.
+- A day activity may use `period` for a broad time such as `"傍晚"`. A linked
+  ticket supplies the departure time by default. Use `transportEvent: "arrival"`
+  for arrivals. The activity inherits the ticket's status unless it has its
+  own. An explicit `time` takes priority.
 - Give interchangeable days the same `swapGroup`. Keep one provisional plan on
   each day and explain the condition in `notes`. When the dates are settled,
   move the plans to their actual days and remove the marker.
 
-## Flights, trains, and stays
+## Transport tickets and stays
 
 | Record | Required fields | Optional fields |
 |---|---|---|
-| Flight | `id`, `departure`, `arrival`. Each endpoint needs an `airport` (IATA code). | `airline`, `flightNumber`, `status`, `notes`. Each endpoint can carry its own `date` and `time`. |
-| Train | `id`, `departure`, `arrival`. Each endpoint needs a `station` (its official name). | `operator`, `trainNumber`, `direction` (short ticket heading label, e.g. `"去程"`), `status`, `notes`. Each endpoint can carry a translated `stationLabel` and its own `date` and `time`. |
+| Flight | `mode: "flight"`, `id`, `departure`, `arrival`. Each endpoint needs an `airport` (IATA code). | `airline`, `flightNumber`, `status`, `notes`. Each endpoint can carry its own `date` and `time`. |
+| Train | `mode: "train"`, `id`, `departure`, `arrival`. Each endpoint needs a `station` (its official name). | `operator`, `trainNumber`, `direction` (short ticket heading label, e.g. `"去程"`), `status`, `notes`. Each endpoint can carry a translated `stationLabel` and its own `date` and `time`. |
+| Ferry | `mode: "ferry"`, `id`, `departure`, `arrival`. Each endpoint needs a `port`. | `operator`, `vessel`, `direction`, `status`, `notes`. Each endpoint can carry its own `date` and `time`. For an overnight crossing, use the next day's date for the arrival. |
 | Stay | `id`, `name`. | `city` (shown on the room key), `address`, `checkIn`, `checkOut`, `status`, `url` (hotel or public listing), `notes`. |
 
-Use distinct IDs within each list. Flight and train dates and times are local to
-the respective airports and stations. Record both dates when known, especially
+Use distinct IDs across all tickets in a trip. The site displays them in one
+column, sorted by local departure date and time. Undated tickets appear at the
+end. Dates and times are local to the respective
+airports, stations, and ports. Record both dates when known, especially
 for overnight journeys. Hotel checkout is the departure date, so the number of
 nights is the difference between `checkIn` and `checkOut`. Activities that reference
-a flight, train, or stay should describe the action and link to that record.
+a flight, train, ferry, or stay should describe the action and link to that record.
 
 Use `status: "confirmed"` on bookings or plans that are explicitly confirmed
 and `status: "tentative"` on open decisions. Leave the field out when the
@@ -101,7 +103,7 @@ remove embedded location metadata.
 ## Trip overview
 
 The overview uses the same data as the full itinerary. Show the title, summary,
-dates, and destinations, then one linked line per day. Show key flight legs and
+dates, and destinations, then one linked line per day. Show key transport legs and
 local times, stays and their check-in and checkout dates, open decisions, and
 any transport or practical notes. Use `featuredPhotoIds` for an optional
 header carousel. Calculate stay lengths only when both dates
@@ -142,7 +144,7 @@ using this example as the full itinerary.
           "places": ["卡萨布兰卡", "拉巴特"],
           "photoIds": ["casablanca-seafront"],
           "activities": [
-            { "title": "飞抵卡萨布兰卡", "flightId": "outbound", "flightEvent": "arrival" },
+            { "title": "飞抵卡萨布兰卡", "transportId": "outbound", "transportEvent": "arrival" },
             { "title": "参观哈桑二世清真寺", "status": "tentative" },
             { "title": "抵达拉巴特并入住", "stayId": "rabat-riad" }
           ],
@@ -164,14 +166,6 @@ using this example as the full itinerary.
           "notes": "请当地向导根据天气和路况确认路线。"
         }
       ],
-      "flights": [
-        {
-          "id": "outbound",
-          "airline": "Transavia",
-          "departure": { "airport": "AMS", "date": "2026-12-26" },
-          "arrival": { "airport": "CMN", "date": "2026-12-26", "time": "11:50" }
-        }
-      ],
       "stays": [
         {
           "id": "rabat-riad",
@@ -184,6 +178,13 @@ using this example as the full itinerary.
         }
       ],
       "transport": [
+        {
+          "mode": "flight",
+          "id": "outbound",
+          "airline": "Transavia",
+          "departure": { "airport": "AMS", "date": "2026-12-26" },
+          "arrival": { "airport": "CMN", "date": "2026-12-26", "time": "11:50" }
+        },
         { "title": "拉巴特至马拉喀什火车", "status": "tentative" }
       ],
       "checklist": [
@@ -203,7 +204,7 @@ using this example as the full itinerary.
    optional fields and empty lists. Keep tentative details marked as tentative.
 2. Use full calendar dates and 24-hour local times. Check date order across
    month and year boundaries. Keep day and activity order explicit in their arrays.
-3. Use a unique trip ID and check every `flightId` and `stayId` against its list.
+3. Use a unique trip ID and check every `transportId` and `stayId` against its list.
    Keep full booking details in their trip-level records. Check every
    `featuredPhotoIds` and `photoIds` entry against `photos`, and verify each
    image path matches a file in the repo.

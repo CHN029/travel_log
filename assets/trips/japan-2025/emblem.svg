@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="japan-title">
+  <title id="japan-title">日本旅行徽记：御岳山与朱红鸟居</title>
+  <circle cx="50" cy="34" r="21" fill="#b84a36"/>
+  <path fill="#385a69" d="M9 85 26 58l8-5 15-19 8 9 7 3 10 14 9-9 10 7 18 24c-18 7-35 9-52 7-18-3-34 2-50-4Z"/>
+  <path fill="#fffdf5" d="m36 51 13-17 8 9 7 3 4 6-10-4-4 3-6-5Z"/>
+  <path fill="#203d4b" d="M8 87c16-7 32-6 52-1 19 5 33 3 52-4-2 12-15 18-31 22-24 6-62 2-73-17Z"/>
+  <path fill="none" stroke="#799097" stroke-linecap="round" stroke-width="2.8" d="M23 95h15m44 0h15M35 102h10m30 0h10"/>
+  <path fill="#b84a36" stroke="#f3e5c7" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke"
+    d="M31 61q29 8 58 0l-2 7q-8 3-15 3l1 7h10v5h-9l2 18h-7l-2-18H53l-2 18h-7l2-18h-9v-5h10l1-7q-7 0-15-3Zm24 11-1 6h12l-1-6Z"/>
+</svg>

@@ -28,8 +28,8 @@
           "activities": [
             {
               "title": "飞抵卡萨布兰卡",
-              "flightId": "outbound",
-              "flightEvent": "arrival"
+              "transportId": "outbound",
+              "transportEvent": "arrival"
             },
             {
               "title": "哈桑二世清真寺",
@@ -180,45 +180,11 @@
           "activities": [
             {
               "title": "飞回阿姆斯特丹",
-              "flightId": "return",
-              "flightEvent": "departure"
+              "transportId": "return",
+              "transportEvent": "departure"
             }
           ],
           "notes": "拟约 05:30 在车辆能到达的最近地点上车。航班 08:50 从马拉喀什起飞，13:45 抵达阿姆斯特丹。"
-        }
-      ],
-      "flights": [
-        {
-          "id": "outbound",
-          "airline": "Transavia",
-          "flightNumber": "HV5749",
-          "departure": {
-            "airport": "AMS",
-            "date": "2026-12-26",
-            "time": "09:10"
-          },
-          "arrival": {
-            "airport": "CMN",
-            "date": "2026-12-26",
-            "time": "11:50"
-          },
-          "notes": "直飞"
-        },
-        {
-          "id": "return",
-          "airline": "Transavia",
-          "flightNumber": "HV5749",
-          "departure": {
-            "airport": "RAK",
-            "date": "2027-01-01",
-            "time": "08:50"
-          },
-          "arrival": {
-            "airport": "AMS",
-            "date": "2027-01-01",
-            "time": "13:45"
-          },
-          "notes": "直飞 · 需安排清晨送机"
         }
       ],
       "stays": [
@@ -244,6 +210,40 @@
         }
       ],
       "transport": [
+        {
+          "mode": "flight",
+          "id": "outbound",
+          "airline": "Transavia",
+          "flightNumber": "HV5749",
+          "departure": {
+            "airport": "AMS",
+            "date": "2026-12-26",
+            "time": "09:10"
+          },
+          "arrival": {
+            "airport": "CMN",
+            "date": "2026-12-26",
+            "time": "11:50"
+          },
+          "notes": "直飞"
+        },
+        {
+          "mode": "flight",
+          "id": "return",
+          "airline": "Transavia",
+          "flightNumber": "HV5749",
+          "departure": {
+            "airport": "RAK",
+            "date": "2027-01-01",
+            "time": "08:50"
+          },
+          "arrival": {
+            "airport": "AMS",
+            "date": "2027-01-01",
+            "time": "13:45"
+          },
+          "notes": "直飞 · 需安排清晨送机"
+        },
         {
           "title": "卡萨布兰卡机场 → 市区",
           "details": "预留 60–90 分钟办理入境手续和前往市区。清真寺参观按抵达时间调整。"
@@ -366,7 +366,7 @@
           "activities": [
             {
               "title": "乘火车前往巴黎",
-              "trainId": "outbound"
+              "transportId": "outbound"
             },
             {
               "title": "入住 Hôtel du Mont Blanc",
@@ -408,7 +408,7 @@
             },
             {
               "title": "乘火车返回鹿特丹",
-              "trainId": "return"
+              "transportId": "return"
             }
           ]
         }
@@ -426,8 +426,9 @@
           "notes": "双床房，2 位成人。14:00 起入住，最晚 12:00 退房。"
         }
       ],
-      "trains": [
+      "transport": [
         {
+          "mode": "train",
           "id": "outbound",
           "direction": "去程",
           "status": "confirmed",
@@ -445,6 +446,7 @@
           }
         },
         {
+          "mode": "train",
           "id": "return",
           "direction": "返程",
           "status": "confirmed",
@@ -810,6 +812,1597 @@
         {
           "title": "丹霞天气机动",
           "details": "将丹霞观赏安排留给光线和天气较好的一天。"
+        }
+      ]
+    },
+    {
+      "id": "shenyang-dalian-2026",
+      "emblem": "assets/trips/shenyang-dalian-2026/emblem.svg?v=14",
+      "title": "沈阳和大连",
+      "status": "completed",
+      "dates": {
+        "start": "2026-06-15",
+        "end": "2026-06-20"
+      },
+      "places": [
+        "沈阳",
+        "大连"
+      ],
+      "summary": "从延吉搭高铁到沈阳，逛老城、辽博和故宫，再到大连爬莲花山、看展。端午夜搭船到烟台，翌晨换乘火车去青岛。",
+      "days": [
+        {
+          "date": "2026-06-15",
+          "mainCity": "沈阳",
+          "title": "抵达沈阳，东塔与中街",
+          "activities": [
+            {
+              "title": "搭乘 G3534 前往沈阳",
+              "transportId": "yanji-shenyang"
+            },
+            {
+              "title": "沈阳东塔护国永光寺",
+              "time": "12:30",
+              "details": "至 14:00。"
+            },
+            {
+              "title": "东三省总督府",
+              "time": "14:30",
+              "details": "至 16:00。"
+            },
+            {
+              "title": "逛中街",
+              "time": "16:15",
+              "details": "至 18:00。"
+            },
+            {
+              "title": "晚饭 · 熏肉大饼与鸡架",
+              "time": "18:15",
+              "details": "至 19:45。"
+            },
+            {
+              "title": "入住沈阳故宫 x 酒店",
+              "stayId": "shenyang-palace-x"
+            }
+          ]
+        },
+        {
+          "date": "2026-06-16",
+          "mainCity": "沈阳",
+          "title": "辽宁省博物馆与城区漫步",
+          "activities": [
+            {
+              "title": "早餐 · 淮阳楼早点",
+              "time": "08:00",
+              "details": "至 09:15。"
+            },
+            {
+              "title": "辽宁省博物馆",
+              "time": "09:45",
+              "details": "至 16:00。"
+            },
+            {
+              "title": "马家烧卖、回头",
+              "time": "16:15",
+              "details": "至 17:45。"
+            },
+            {
+              "title": "城区漫步",
+              "time": "18:00",
+              "details": "至 20:00。"
+            }
+          ]
+        },
+        {
+          "date": "2026-06-17",
+          "mainCity": "沈阳",
+          "title": "沈阳故宫与寺院，傍晚赴大连",
+          "places": [
+            "沈阳",
+            "大连"
+          ],
+          "activities": [
+            {
+              "title": "从沈阳故宫 x 酒店退房",
+              "stayId": "shenyang-palace-x"
+            },
+            {
+              "title": "早餐 · 淮阳楼早点",
+              "time": "08:00",
+              "details": "至 09:15。"
+            },
+            {
+              "title": "大佛寺"
+            },
+            {
+              "title": "慈恩寺",
+              "time": "10:45",
+              "details": "至 12:00。"
+            },
+            {
+              "title": "沈阳故宫",
+              "time": "12:45",
+              "details": "至 15:30。"
+            },
+            {
+              "title": "搭乘 G8060 前往大连",
+              "time": "17:55",
+              "details": "至 20:10。日历只记录了出发和到达城市。"
+            },
+            {
+              "title": "入住青丘桃林酒店",
+              "stayId": "dalian-qingqiu"
+            }
+          ]
+        },
+        {
+          "date": "2026-06-18",
+          "mainCity": "大连",
+          "title": "莲花山与大连自然博物馆",
+          "activities": [
+            {
+              "title": "爬莲花山",
+              "time": "08:15",
+              "details": "至 12:00。"
+            },
+            {
+              "title": "大连自然博物馆",
+              "time": "13:15",
+              "details": "至 16:00。"
+            },
+            {
+              "title": "和平广场逛街购物",
+              "time": "17:15",
+              "details": "至 20:00。"
+            }
+          ]
+        },
+        {
+          "date": "2026-06-19",
+          "mainCity": "大连",
+          "title": "端午逛大连老城，夜船去烟台",
+          "places": [
+            "大连",
+            "烟台"
+          ],
+          "activities": [
+            {
+              "title": "从青丘桃林酒店退房",
+              "stayId": "dalian-qingqiu"
+            },
+            {
+              "title": "大连老城区漫步",
+              "time": "08:15",
+              "details": "至 11:30。"
+            },
+            {
+              "title": "松山寺"
+            },
+            {
+              "title": "和兴吉海鲜包子"
+            },
+            {
+              "title": "水月松间洗浴",
+              "time": "14:45",
+              "details": "至 20:30。"
+            },
+            {
+              "title": "搭乘万通海号前往烟台",
+              "transportId": "dalian-yantai"
+            }
+          ]
+        },
+        {
+          "date": "2026-06-20",
+          "mainCity": "青岛",
+          "title": "抵达烟台，转乘高铁前往青岛",
+          "places": [
+            "烟台",
+            "青岛"
+          ],
+          "activities": [
+            {
+              "title": "抵达烟台港客运站",
+              "transportId": "dalian-yantai",
+              "transportEvent": "arrival"
+            },
+            {
+              "title": "搭乘 D2138 前往青岛",
+              "transportId": "yantai-qingdao"
+            }
+          ]
+        }
+      ],
+      "stays": [
+        {
+          "id": "shenyang-palace-x",
+          "name": "沈阳故宫x酒店（沈阳中街故宫博物院店）",
+          "city": "沈阳",
+          "address": "沈阳市沈阳路142号",
+          "checkIn": "2026-06-15",
+          "checkOut": "2026-06-17",
+          "status": "completed",
+          "notes": "1 间，宫内檀香安睡房。两晚合计 ¥432。"
+        },
+        {
+          "id": "dalian-qingqiu",
+          "name": "青丘桃林酒店（大连星海广场店）",
+          "city": "大连",
+          "address": "大连市星海广场 E 区 19、21 号",
+          "checkIn": "2026-06-17",
+          "checkOut": "2026-06-19",
+          "status": "completed",
+          "notes": "1 间，十里桃林·竹影小院大床房。两晚合计 ¥659。"
+        }
+      ],
+      "transport": [
+        {
+          "mode": "train",
+          "id": "yanji-shenyang",
+          "trainNumber": "G3534",
+          "departure": {
+            "station": "延吉西站",
+            "date": "2026-06-15",
+            "time": "08:25"
+          },
+          "arrival": {
+            "station": "沈阳北站",
+            "date": "2026-06-15",
+            "time": "12:20"
+          }
+        },
+        {
+          "mode": "train",
+          "id": "yantai-qingdao",
+          "trainNumber": "D2138",
+          "departure": {
+            "station": "烟台站",
+            "date": "2026-06-20",
+            "time": "07:31"
+          },
+          "arrival": {
+            "station": "青岛西站",
+            "date": "2026-06-20",
+            "time": "09:40"
+          }
+        },
+        {
+          "mode": "ferry",
+          "id": "dalian-yantai",
+          "operator": "中远海运",
+          "vessel": "万通海",
+          "status": "completed",
+          "departure": {
+            "port": "大连港",
+            "date": "2026-06-19",
+            "time": "22:50"
+          },
+          "arrival": {
+            "port": "烟台港客运站",
+            "date": "2026-06-20",
+            "time": "05:20"
+          },
+          "notes": "二等 A 卧铺，航程 6 小时 30 分。"
+        }
+      ]
+    },
+    {
+      "id": "engadin-2026",
+      "emblem": "assets/trips/engadin-2026/emblem.svg",
+      "title": "恩加丁徒步",
+      "status": "completed",
+      "dates": {
+        "start": "2026-05-14",
+        "end": "2026-05-18"
+      },
+      "places": ["苏黎世", "库尔", "圣莫里茨", "锡尔斯玛丽亚"],
+      "summary": "从苏黎世经库尔进入上恩加丁，以锡尔斯玛丽亚为基地，走过费克斯山谷的雪地和锡尔斯湖畔。",
+      "days": [
+        {
+          "date": "2026-05-14",
+          "mainCity": "苏黎世",
+          "title": "抵达苏黎世，游老城",
+          "activities": [
+            {
+              "title": "抵达苏黎世机场",
+              "transportId": "outbound",
+              "transportEvent": "arrival"
+            },
+            {
+              "title": "苏黎世老城漫步",
+              "time": "12:30",
+              "details": "至 17:30。"
+            },
+            {
+              "title": "与家人吃晚饭",
+              "period": "傍晚"
+            },
+            {
+              "title": "入住 Gasthaus zum Guten Glück",
+              "stayId": "guten-glueck",
+              "details": "入住时段为 15:00–21:00。"
+            }
+          ]
+        },
+        {
+          "date": "2026-05-15",
+          "mainCity": "锡尔斯玛丽亚",
+          "title": "经库尔和圣莫里茨进入上恩加丁",
+          "places": ["苏黎世", "库尔", "圣莫里茨", "锡尔斯玛丽亚"],
+          "activities": [
+            {
+              "title": "从 Gasthaus zum Guten Glück 退房",
+              "stayId": "guten-glueck"
+            },
+            {
+              "title": "乘火车前往库尔（Chur）",
+              "period": "上午"
+            },
+            {
+              "title": "游览库尔老城",
+              "time": "11:30",
+              "details": "至 16:30。"
+            },
+            {
+              "title": "乘火车前往圣莫里茨",
+              "period": "下午"
+            },
+            {
+              "title": "在圣莫里茨买食材"
+            },
+            {
+              "title": "乘公交前往锡尔斯玛丽亚（Sils Maria）"
+            },
+            {
+              "title": "入住 Chesa La Cuntainta",
+              "stayId": "chesa-la-cuntainta",
+              "details": "入住时段为 16:00–20:00。"
+            }
+          ],
+          "notes": "两段火车在日历里各显示两组时刻，往圣莫里茨的时刻还有一组与库尔游览重叠。先保留上午、下午顺序，具体班次与时间待车票核对。"
+        },
+        {
+          "date": "2026-05-16",
+          "mainCity": "锡尔斯玛丽亚",
+          "title": "费克斯山谷雪地徒步",
+          "places": ["锡尔斯玛丽亚", "Val Fex"],
+          "activities": [
+            {
+              "title": "Val Fex（Fextal）雪地徒步",
+              "time": "09:15",
+              "details": "至 14:30。Val Fex 是锡尔斯附近的一条上恩加丁支谷。",
+              "url": "https://www.sils.ch/en/guide/activities/hiking"
+            },
+            {
+              "title": "回住处吃午饭"
+            },
+            {
+              "title": "锡尔斯玛丽亚湖边散步、吹乐器",
+              "time": "16:15",
+              "details": "至 18:00。"
+            }
+          ]
+        },
+        {
+          "date": "2026-05-17",
+          "mainCity": "锡尔斯玛丽亚",
+          "title": "锡尔斯湖环湖徒步",
+          "activities": [
+            {
+              "title": "锡尔斯湖（Silsersee）环湖徒步",
+              "time": "09:15",
+              "details": "至 16:00。",
+              "url": "https://www.sils.ch/en/guide/power-of-nature/lake-sils"
+            }
+          ]
+        },
+        {
+          "date": "2026-05-18",
+          "mainCity": "圣莫里茨",
+          "title": "圣莫里茨湖畔散步，经苏黎世返程",
+          "places": ["锡尔斯玛丽亚", "圣莫里茨", "苏黎世"],
+          "activities": [
+            {
+              "title": "从 Chesa La Cuntainta 退房",
+              "stayId": "chesa-la-cuntainta"
+            },
+            {
+              "title": "乘公交前往圣莫里茨"
+            },
+            {
+              "title": "圣莫里茨湖环湖散步",
+              "time": "10:15",
+              "details": "至 13:00。"
+            },
+            {
+              "title": "乘火车返回苏黎世",
+              "time": "13:15",
+              "details": "日历记录的全程时段到 17:45，具体列车及换乘站待核对。"
+            },
+            {
+              "title": "从苏黎世飞回阿姆斯特丹",
+              "transportId": "return",
+              "transportEvent": "departure"
+            }
+          ]
+        }
+      ],
+      "stays": [
+        {
+          "id": "guten-glueck",
+          "name": "Gasthaus zum Guten Glück",
+          "city": "苏黎世",
+          "address": "Stationsstrasse 7, Wiedikon, 8003 Zürich, Switzerland",
+          "checkIn": "2026-05-14",
+          "checkOut": "2026-05-15",
+          "notes": "15:00–21:00 入住，最晚 11:00 退房。"
+        },
+        {
+          "id": "chesa-la-cuntainta",
+          "name": "Chesa La Cuntainta",
+          "city": "锡尔斯玛丽亚",
+          "address": "111 Via da Marias, 7514 Sils Maria, Switzerland",
+          "checkIn": "2026-05-15",
+          "checkOut": "2026-05-18",
+          "notes": "16:00–20:00 入住，最晚 10:00 退房。"
+        }
+      ],
+      "transport": [
+        {
+          "mode": "flight",
+          "id": "outbound",
+          "airline": "KLM",
+          "flightNumber": "KL1919",
+          "departure": {
+            "airport": "AMS",
+            "date": "2026-05-14",
+            "time": "09:40"
+          },
+          "arrival": {
+            "airport": "ZRH",
+            "date": "2026-05-14",
+            "time": "11:05"
+          },
+          "notes": "直飞。"
+        },
+        {
+          "mode": "flight",
+          "id": "return",
+          "airline": "KLM",
+          "flightNumber": "KL1926",
+          "departure": {
+            "airport": "ZRH",
+            "date": "2026-05-18",
+            "time": "19:25"
+          },
+          "arrival": {
+            "airport": "AMS",
+            "date": "2026-05-18",
+            "time": "21:00"
+          },
+          "notes": "直飞。"
+        }
+      ]
+    },
+    {
+      "id": "paris-2026",
+      "emblem": "assets/trips/paris-2026/emblem.svg",
+      "title": "巴黎 · 卢浮宫",
+      "status": "completed",
+      "dates": {
+        "start": "2026-01-22",
+        "end": "2026-01-25"
+      },
+      "places": ["巴黎"],
+      "summary": "先在凯布朗利博物馆看龙展，再连逛三天卢浮宫，从黎凡特和两河流域的古物走到欧洲绘画。",
+      "days": [
+        {
+          "date": "2026-01-22",
+          "mainCity": "巴黎",
+          "title": "抵达巴黎，凯布朗利博物馆看龙展",
+          "activities": [
+            {
+              "title": "搭乘 Eurostar 前往巴黎",
+              "transportId": "outbound"
+            },
+            {
+              "title": "早午餐",
+              "time": "10:00"
+            },
+            {
+              "title": "凯布朗利博物馆 · 龙展",
+              "time": "13:00",
+              "details": "Musée du quai Branly – Jacques Chirac。当天的聊天记下了台北故宫藏的红山文化玉猪龙。",
+              "url": "https://www.quaibranly.fr/en/exhibitions/dragons"
+            },
+            {
+              "title": "入住 Le Bastille by Sweett",
+              "stayId": "le-bastille",
+              "details": "16:00 后可办理入住。"
+            }
+          ]
+        },
+        {
+          "date": "2026-01-23",
+          "mainCity": "巴黎",
+          "title": "卢浮宫第一天 · 黎凡特与古代伊朗",
+          "activities": [
+            {
+              "title": "卢浮宫 · 古代近东藏品",
+              "time": "09:00",
+              "details": "从黎凡特的陶罐和纹样开始，聊到摩押与埃兰，再看波斯王宫与萨珊时期的器物，最后回到西顿的墓葬。"
+            }
+          ]
+        },
+        {
+          "date": "2026-01-24",
+          "mainCity": "巴黎",
+          "title": "卢浮宫第二天 · 两河流域",
+          "activities": [
+            {
+              "title": "卢浮宫 · 从苏美尔到巴比伦",
+              "time": "09:00",
+              "details": "从苏美尔的滚印和首饰，看到阿卡德王的石碑、巴比伦的法典与亚述浮雕。最后沿着新巴比伦、居鲁士和亚历山大梳理帝国更替。"
+            }
+          ]
+        },
+        {
+          "date": "2026-01-25",
+          "mainCity": "巴黎",
+          "title": "卢浮宫第三天 · 欧洲绘画与返程",
+          "activities": [
+            {
+              "title": "从 Le Bastille by Sweett 退房",
+              "stayId": "le-bastille",
+              "details": "最晚 11:00 退房。"
+            },
+            {
+              "title": "卢浮宫 · 欧洲绘画",
+              "time": "09:00",
+              "details": "留意宗教画里的圣母蓝、圣塞巴斯蒂安、大卫与歌利亚，也从画中聊到圣巴托洛缪日大屠杀。"
+            },
+            {
+              "title": "搭乘 Eurostar 前往布鲁塞尔",
+              "details": "在布鲁塞尔南站换乘，预留 40 分钟。",
+              "transportId": "return-eurostar"
+            },
+            {
+              "title": "换乘 ECD 返回鹿特丹",
+              "transportId": "return-ecd"
+            }
+          ]
+        }
+      ],
+      "stays": [
+        {
+          "id": "le-bastille",
+          "name": "Le Bastille by Sweett",
+          "city": "巴黎",
+          "address": "14 Rue de la Roquette, 75011 Paris, France",
+          "checkIn": "2026-01-22",
+          "checkOut": "2026-01-25",
+          "notes": "高级双人间。16:00 后入住，最晚 11:00 退房。"
+        }
+      ],
+      "transport": [
+        {
+          "mode": "train",
+          "id": "outbound",
+          "direction": "去程",
+          "operator": "Eurostar",
+          "trainNumber": "9310",
+          "departure": {
+            "station": "Rotterdam Centraal",
+            "stationLabel": "鹿特丹中央车站",
+            "date": "2026-01-22",
+            "time": "06:57"
+          },
+          "arrival": {
+            "station": "Paris Nord",
+            "stationLabel": "巴黎北站",
+            "date": "2026-01-22",
+            "time": "09:35"
+          },
+          "notes": "全程 2 小时 38 分，鹿特丹从 2 站台发车。"
+        },
+        {
+          "mode": "train",
+          "id": "return-eurostar",
+          "direction": "返程第一段",
+          "operator": "Eurostar",
+          "trainNumber": "9359",
+          "departure": {
+            "station": "Paris Nord",
+            "stationLabel": "巴黎北站",
+            "date": "2026-01-25",
+            "time": "15:55"
+          },
+          "arrival": {
+            "station": "Bruxelles-Midi",
+            "stationLabel": "布鲁塞尔南站",
+            "date": "2026-01-25",
+            "time": "17:17"
+          },
+          "notes": "抵达后换乘 ECD 9567，换乘间隔 40 分钟。"
+        },
+        {
+          "mode": "train",
+          "id": "return-ecd",
+          "direction": "返程第二段",
+          "trainNumber": "ECD 9567",
+          "departure": {
+            "station": "Bruxelles-Midi",
+            "stationLabel": "布鲁塞尔南站",
+            "date": "2026-01-25",
+            "time": "17:57"
+          },
+          "arrival": {
+            "station": "Rotterdam Centraal",
+            "stationLabel": "鹿特丹中央车站",
+            "date": "2026-01-25",
+            "time": "19:17"
+          },
+          "notes": "布鲁塞尔从 8 站台发车，抵达鹿特丹 13 站台。"
+        }
+      ]
+    },
+    {
+      "id": "egypt-2025",
+      "emblem": "assets/trips/egypt-2025/emblem.svg?v=4",
+      "title": "开罗与亚历山大",
+      "status": "completed",
+      "dates": {
+        "start": "2025-12-16",
+        "end": "2025-12-25"
+      },
+      "places": [
+        "开罗",
+        "吉萨",
+        "亚历山大"
+      ],
+      "summary": "从开罗老城走到吉萨金字塔与大埃及博物馆，再搭火车去亚历山大看海、逛图书馆和地下墓穴。",
+      "days": [
+        {
+          "date": "2025-12-16",
+          "mainCity": "开罗",
+          "title": "夜抵开罗",
+          "activities": [
+            {
+              "title": "抵达开罗国际机场",
+              "transportId": "outbound",
+              "transportEvent": "arrival"
+            },
+            {
+              "title": "入住 Hilton Cairo Grand Nile",
+              "stayId": "hilton-grand-nile"
+            }
+          ]
+        },
+        {
+          "date": "2025-12-17",
+          "mainCity": "开罗",
+          "title": "开罗老城与哈里里市场",
+          "activities": [
+            {
+              "title": "前往老城区"
+            },
+            {
+              "title": "吃饭"
+            },
+            {
+              "title": "Sinnari House 与赛义达·宰纳布清真寺",
+              "time": "11:30",
+              "details": "至 13:00。"
+            },
+            {
+              "title": "伊本·图伦清真寺",
+              "details": "当时聊到清真寺的建筑与修缮。"
+            },
+            {
+              "title": "祖维拉门（Bab Zuweila）"
+            },
+            {
+              "title": "逛老城区",
+              "time": "15:00",
+              "details": "至 16:30。"
+            },
+            {
+              "title": "爱资哈尔清真寺（Al-Azhar）"
+            },
+            {
+              "title": "晚饭"
+            },
+            {
+              "title": "逛哈里里市场（Khan el-Khalili）"
+            }
+          ]
+        },
+        {
+          "date": "2025-12-18",
+          "mainCity": "开罗",
+          "title": "老埃及博物馆与萨拉丁城堡",
+          "activities": [
+            {
+              "title": "早饭"
+            },
+            {
+              "title": "老埃及博物馆",
+              "time": "09:00",
+              "details": "至 11:30。"
+            },
+            {
+              "title": "午饭"
+            },
+            {
+              "title": "萨拉丁城堡",
+              "time": "13:30",
+              "details": "至 15:30。参观时聊到城堡的建造背景、布局与防御结构。"
+            },
+            {
+              "title": "里法伊清真寺（Al-Rifa’i）"
+            },
+            {
+              "title": "苏丹哈桑清真寺"
+            },
+            {
+              "title": "晚饭 · Tasha",
+              "time": "17:15",
+              "details": "至 19:00。"
+            }
+          ]
+        },
+        {
+          "date": "2025-12-19",
+          "mainCity": "开罗",
+          "title": "阿塔巴集市与电影",
+          "activities": [
+            {
+              "title": "健身",
+              "time": "07:30",
+              "details": "至 09:00。"
+            },
+            {
+              "title": "阿塔巴集市买 Galabia 长袍",
+              "time": "09:30",
+              "details": "至 12:00。"
+            },
+            {
+              "title": "前往新开罗"
+            },
+            {
+              "title": "Citystars 逛街，看《阿凡达 3》",
+              "time": "13:30",
+              "details": "至 17:15。"
+            }
+          ]
+        },
+        {
+          "date": "2025-12-20",
+          "mainCity": "吉萨",
+          "title": "吉萨金字塔与大埃及博物馆",
+          "places": [
+            "开罗",
+            "吉萨"
+          ],
+          "activities": [
+            {
+              "title": "打车去吉萨"
+            },
+            {
+              "title": "吉萨金字塔",
+              "time": "09:00",
+              "details": "至 12:30。"
+            },
+            {
+              "title": "大埃及博物馆（GEM）",
+              "time": "12:45",
+              "details": "至 19:30。当天的参观笔记包括胡夫太阳船的发掘与拼装、阿玛尔纳风格雕像，以及拉美西斯三世手里的仪仗标杆。"
+            },
+            {
+              "title": "也门晚餐",
+              "time": "19:45",
+              "details": "至 21:15。"
+            }
+          ]
+        },
+        {
+          "date": "2025-12-21",
+          "mainCity": "开罗",
+          "title": "曼尼亚尔王宫与科普特区",
+          "activities": [
+            {
+              "title": "穆罕默德·阿里王子宫（Manial Palace）",
+              "time": "09:30",
+              "details": "至 11:30。"
+            },
+            {
+              "title": "科普特博物馆",
+              "time": "12:00",
+              "details": "至 13:45。"
+            },
+            {
+              "title": "圣塞尔吉乌斯与巴克科斯教堂（圣家教堂）"
+            },
+            {
+              "title": "悬空教堂"
+            },
+            {
+              "title": "圣乔治教堂（Mar Girgis）",
+              "time": "16:15",
+              "details": "至 17:30。"
+            },
+            {
+              "title": "冬至晚饭 · 马家拉面吃饺子"
+            }
+          ],
+          "notes": "当天还在扎马雷克的 Oldish Café 停留。"
+        },
+        {
+          "date": "2025-12-22",
+          "mainCity": "亚历山大",
+          "title": "火车到亚历山大，参观希腊罗马博物馆",
+          "places": [
+            "开罗",
+            "亚历山大"
+          ],
+          "activities": [
+            {
+              "title": "从 Hilton Cairo Grand Nile 退房",
+              "stayId": "hilton-grand-nile"
+            },
+            {
+              "title": "乘火车前往亚历山大",
+              "time": "08:00",
+              "details": "至 11:55。"
+            },
+            {
+              "title": "入住 Arabian Nights 公寓",
+              "stayId": "arabian-nights-alexandria",
+              "details": "订单注明 14:00 起可办理入住。"
+            },
+            {
+              "title": "希腊罗马博物馆",
+              "time": "14:15",
+              "details": "至 16:00。"
+            },
+            {
+              "title": "在海边逛街、喝茶",
+              "time": "16:15",
+              "details": "至 17:45。"
+            }
+          ]
+        },
+        {
+          "date": "2025-12-23",
+          "mainCity": "亚历山大",
+          "title": "亚历山大图书馆、地下墓穴与庞培石柱",
+          "activities": [
+            {
+              "title": "海边散步",
+              "time": "08:15",
+              "details": "至 10:00。"
+            },
+            {
+              "title": "新亚历山大图书馆",
+              "time": "10:30",
+              "details": "至 12:30。"
+            },
+            {
+              "title": "科姆舒卡法地下墓穴（Catacombs of Kom el Shoqafa）",
+              "time": "13:00",
+              "details": "至 14:15。"
+            },
+            {
+              "title": "庞培石柱",
+              "details": "参观时聊到整块石料如何加工、石柱如何竖立，以及罗马皇帝戴克里先。"
+            }
+          ]
+        },
+        {
+          "date": "2025-12-24",
+          "mainCity": "开罗",
+          "title": "亚历山大港游船，回开罗看尼罗河",
+          "places": [
+            "亚历山大",
+            "开罗"
+          ],
+          "activities": [
+            {
+              "title": "从 Arabian Nights 公寓退房",
+              "stayId": "arabian-nights-alexandria"
+            },
+            {
+              "title": "亚历山大港游船",
+              "time": "08:15",
+              "details": "至 11:00。日历备注「灯塔」。"
+            },
+            {
+              "title": "鲜鱼午餐",
+              "time": "11:15",
+              "details": "至 12:45。"
+            },
+            {
+              "title": "乘火车返回开罗",
+              "time": "13:00",
+              "details": "至 16:00。"
+            },
+            {
+              "title": "入住 New President Hotel Cairo",
+              "stayId": "new-president-cairo"
+            },
+            {
+              "title": "晚饭 · Tasha",
+              "time": "16:15",
+              "details": "至 17:45。"
+            },
+            {
+              "title": "逛扎马雷克（Zamalek）",
+              "time": "17:45",
+              "details": "至 19:45。"
+            },
+            {
+              "title": "尼罗河岸散步",
+              "time": "19:45",
+              "details": "至 21:15。"
+            }
+          ]
+        },
+        {
+          "date": "2025-12-25",
+          "mainCity": "开罗",
+          "title": "从开罗飞回阿姆斯特丹",
+          "activities": [
+            {
+              "title": "从 New President Hotel Cairo 退房",
+              "stayId": "new-president-cairo"
+            },
+            {
+              "title": "飞回阿姆斯特丹",
+              "transportId": "return",
+              "transportEvent": "departure"
+            }
+          ]
+        }
+      ],
+      "stays": [
+        {
+          "id": "hilton-grand-nile",
+          "name": "Hilton Cairo Grand Nile",
+          "city": "开罗",
+          "address": "Corniche El Nile, Garden City, Cairo, Egypt",
+          "checkIn": "2025-12-16",
+          "checkOut": "2025-12-22",
+          "notes": "15:00 起入住，最晚 12:00 退房。"
+        },
+        {
+          "id": "arabian-nights-alexandria",
+          "name": "Arabian Nights in the heart of historic Alexandria",
+          "city": "亚历山大",
+          "address": "14 Abd El-Baset Lane, floor 9, Kom Ad Dikah, Alexandria, Egypt",
+          "checkIn": "2025-12-22",
+          "checkOut": "2025-12-24",
+          "notes": "14:00 起入住，最晚 11:00 退房。"
+        },
+        {
+          "id": "new-president-cairo",
+          "name": "New President Hotel Cairo",
+          "city": "开罗",
+          "address": "20 Taha Hussein Street, Zamalek, Cairo, 99999, Egypt",
+          "checkIn": "2025-12-24",
+          "checkOut": "2025-12-25",
+          "notes": "14:00 起入住，最晚 12:00 退房。"
+        }
+      ],
+      "transport": [
+        {
+          "mode": "flight",
+          "id": "outbound",
+          "airline": "LOT 波兰航空",
+          "departure": {
+            "airport": "AMS",
+            "date": "2025-12-16",
+            "time": "14:20"
+          },
+          "arrival": {
+            "airport": "CAI",
+            "date": "2025-12-16",
+            "time": "22:30"
+          },
+          "notes": "中转 1 次。截图未列出中转机场或分段航班号。"
+        },
+        {
+          "mode": "flight",
+          "id": "return",
+          "airline": "LOT 波兰航空",
+          "departure": {
+            "airport": "CAI",
+            "date": "2025-12-25",
+            "time": "12:10"
+          },
+          "arrival": {
+            "airport": "AMS",
+            "date": "2025-12-25",
+            "time": "18:55"
+          },
+          "notes": "中转 1 次。截图未列出中转机场或分段航班号。"
+        }
+      ]
+    },
+    {
+      "id": "japan-2025",
+      "emblem": "assets/trips/japan-2025/emblem.svg?v=2",
+      "title": "近畿・信濃",
+      "status": "completed",
+      "dates": {
+        "start": "2025-07-24",
+        "end": "2025-08-08"
+      },
+      "places": [
+        "京都",
+        "滋贺",
+        "名古屋",
+        "木曾",
+        "御岳山",
+        "大阪"
+      ],
+      "summary": "从京都的寺院与美术馆出发，经名古屋去木曾登御岳山，再到大阪看世博会、逛街和看展。",
+      "days": [
+        {
+          "date": "2025-07-24",
+          "mainCity": "阿姆斯特丹",
+          "title": "从阿姆斯特丹出发",
+          "activities": [
+            {
+              "title": "飞往大阪",
+              "transportId": "outbound",
+              "transportEvent": "departure"
+            }
+          ]
+        },
+        {
+          "date": "2025-07-25",
+          "mainCity": "京都",
+          "title": "抵达大阪，入住京都",
+          "places": [
+            "大阪",
+            "京都"
+          ],
+          "activities": [
+            {
+              "title": "抵达关西国际机场",
+              "transportId": "outbound",
+              "transportEvent": "arrival"
+            },
+            {
+              "title": "入住長野家",
+              "stayId": "kyoto-naganoya",
+              "details": "15:00 起可办理入住。"
+            }
+          ]
+        },
+        {
+          "date": "2025-07-26",
+          "mainCity": "京都",
+          "title": "苔寺、岚山与下鸭",
+          "activities": [
+            {
+              "title": "苔寺（西芳寺）",
+              "time": "09:30",
+              "details": "至 12:00。"
+            },
+            {
+              "title": "午饭 · 肉の隠れ家おあがり 嵐山本店",
+              "period": "午间"
+            },
+            {
+              "title": "天龙寺"
+            },
+            {
+              "title": "晚饭 · 旧三井家下鸭别邸",
+              "time": "19:15",
+              "details": "至 21:00。"
+            }
+          ]
+        },
+        {
+          "date": "2025-07-27",
+          "mainCity": "京都",
+          "title": "锦市场、美秀美术馆与蟹道乐",
+          "places": [
+            "京都",
+            "甲贺"
+          ],
+          "activities": [
+            {
+              "title": "跑步",
+              "time": "05:00",
+              "details": "至 06:30。"
+            },
+            {
+              "title": "早饭 · 京菜味のむら 烏丸本店"
+            },
+            {
+              "title": "锦市场",
+              "time": "08:00",
+              "details": "至 11:00。"
+            },
+            {
+              "title": "美秀美术馆",
+              "time": "11:00",
+              "details": "至 16:00。位于滋贺县甲贺市。"
+            },
+            {
+              "title": "晚饭 · 蟹道乐",
+              "time": "18:00",
+              "details": "至 21:30。"
+            }
+          ]
+        },
+        {
+          "date": "2025-07-28",
+          "mainCity": "京都",
+          "title": "比叡山、琉璃光院与鸭川",
+          "places": [
+            "比叡山",
+            "八濑",
+            "京都"
+          ],
+          "activities": [
+            {
+              "title": "比叡山延历寺",
+              "time": "06:30",
+              "details": "至 11:30。"
+            },
+            {
+              "title": "午饭 · 延历寺会馆",
+              "period": "午间"
+            },
+            {
+              "title": "下山 · 比叡站至八濑站"
+            },
+            {
+              "title": "琉璃光院"
+            },
+            {
+              "title": "鸭川散步"
+            },
+            {
+              "title": "逛街（银座）",
+              "time": "16:30",
+              "details": "至 19:00。沿用日历里的「银座」字样，具体地点待补录。"
+            },
+            {
+              "title": "晚饭 · もりもり寿し"
+            }
+          ]
+        },
+        {
+          "date": "2025-07-29",
+          "mainCity": "京都",
+          "title": "京都国立博物馆与夜游二条城",
+          "activities": [
+            {
+              "title": "早饭 · 富小路粥店"
+            },
+            {
+              "title": "三十三间堂"
+            },
+            {
+              "title": "智积院"
+            },
+            {
+              "title": "京都国立博物馆",
+              "time": "10:30",
+              "details": "至 14:00。"
+            },
+            {
+              "title": "喝茶 · 一保堂茶舗 京都本店"
+            },
+            {
+              "title": "晚饭 · 和醸良麺すがり"
+            },
+            {
+              "title": "夜游二条城",
+              "time": "20:00",
+              "details": "至 22:00。"
+            }
+          ]
+        },
+        {
+          "date": "2025-07-30",
+          "mainCity": "京都",
+          "title": "东福寺与祇园",
+          "activities": [
+            {
+              "title": "跑步",
+              "time": "05:00",
+              "details": "至 06:30。"
+            },
+            {
+              "title": "东福寺",
+              "period": "上午"
+            },
+            {
+              "title": "午饭",
+              "period": "午间"
+            },
+            {
+              "title": "八坂神社"
+            },
+            {
+              "title": "建仁寺"
+            },
+            {
+              "title": "逛街",
+              "time": "16:00",
+              "details": "至 18:00。"
+            },
+            {
+              "title": "晚饭 · 圓斗",
+              "time": "18:00",
+              "details": "至 20:00。"
+            },
+            {
+              "title": "健身",
+              "time": "20:15",
+              "details": "至 21:45。"
+            }
+          ]
+        },
+        {
+          "date": "2025-07-31",
+          "mainCity": "木曾",
+          "title": "经名古屋赴木曾，郊游泡汤",
+          "places": [
+            "京都",
+            "名古屋",
+            "木曾"
+          ],
+          "activities": [
+            {
+              "title": "从長野家退房",
+              "stayId": "kyoto-naganoya",
+              "details": "最晚 10:00 退房。"
+            },
+            {
+              "title": "搭新干线到名古屋",
+              "time": "09:00",
+              "details": "至 11:00。"
+            },
+            {
+              "title": "午饭 · 四川饭店麻婆豆腐",
+              "time": "11:00",
+              "details": "至 12:30。"
+            },
+            {
+              "title": "乘火车前往木曾",
+              "time": "12:30",
+              "details": "至 15:00。"
+            },
+            {
+              "title": "木曾郊游",
+              "time": "15:00",
+              "details": "至 17:30。"
+            },
+            {
+              "title": "入住 Kiso Mikawaya",
+              "stayId": "kiso-mikawaya",
+              "details": "入住时段为 15:00–18:30。"
+            },
+            {
+              "title": "晚饭",
+              "time": "17:45",
+              "details": "至 19:30。"
+            },
+            {
+              "title": "泡温泉",
+              "time": "19:45",
+              "details": "至 21:45。"
+            }
+          ]
+        },
+        {
+          "date": "2025-08-01",
+          "mainCity": "御岳山",
+          "title": "登御岳山，宿王泷村",
+          "places": [
+            "木曾",
+            "御岳山",
+            "王泷村"
+          ],
+          "activities": [
+            {
+              "title": "从 Kiso Mikawaya 退房",
+              "stayId": "kiso-mikawaya",
+              "details": "退房时段为 06:00–10:00。"
+            },
+            {
+              "title": "乘接驳车前往御岳山",
+              "time": "09:15",
+              "details": "至 11:00。"
+            },
+            {
+              "title": "登御岳山",
+              "time": "12:15",
+              "details": "至 18:00。"
+            },
+            {
+              "title": "晚饭",
+              "time": "18:15",
+              "details": "至 19:30。"
+            },
+            {
+              "title": "入住 おんたけ休暇村",
+              "stayId": "ontake-kyukamura"
+            }
+          ]
+        },
+        {
+          "date": "2025-08-02",
+          "mainCity": "大阪",
+          "title": "木曾远足，乘新干线赴大阪",
+          "places": [
+            "御岳山",
+            "木曾福岛",
+            "大阪"
+          ],
+          "activities": [
+            {
+              "title": "从 おんたけ休暇村 退房",
+              "stayId": "ontake-kyukamura"
+            },
+            {
+              "title": "乘接驳车返回木曾福岛",
+              "time": "09:15",
+              "details": "至 11:00。"
+            },
+            {
+              "title": "木曾远足",
+              "time": "11:30",
+              "details": "至 17:00。"
+            },
+            {
+              "title": "搭新干线到大阪",
+              "time": "17:15",
+              "details": "至 20:45。"
+            },
+            {
+              "title": "入住 Hotel Nikko Osaka",
+              "stayId": "nikko-osaka",
+              "details": "入住时段为 15:00–24:00。"
+            }
+          ]
+        },
+        {
+          "date": "2025-08-03",
+          "mainCity": "大阪",
+          "title": "大阪世博会",
+          "activities": [
+            {
+              "title": "大阪世博会",
+              "period": "全天"
+            }
+          ]
+        },
+        {
+          "date": "2025-08-04",
+          "mainCity": "大阪",
+          "title": "大阪世博会",
+          "activities": [
+            {
+              "title": "大阪世博会",
+              "period": "全天"
+            }
+          ]
+        },
+        {
+          "date": "2025-08-05",
+          "mainCity": "大阪",
+          "title": "大阪城、藤田美术馆与法善寺横丁",
+          "activities": [
+            {
+              "title": "跑步",
+              "time": "05:30",
+              "details": "至 07:00。"
+            },
+            {
+              "title": "早饭 · 和レ和レ和"
+            },
+            {
+              "title": "大阪城",
+              "time": "09:00",
+              "details": "至 12:00。"
+            },
+            {
+              "title": "午饭 · すわき後楽中華そば"
+            },
+            {
+              "title": "藤田美术馆"
+            },
+            {
+              "title": "法善寺及横丁"
+            },
+            {
+              "title": "晚饭 · 地焼うなぎ（法善寺）"
+            },
+            {
+              "title": "健身",
+              "time": "20:00",
+              "details": "至 21:30。"
+            }
+          ]
+        },
+        {
+          "date": "2025-08-06",
+          "mainCity": "大阪",
+          "title": "四天王寺、新世界与心斋桥",
+          "activities": [
+            {
+              "title": "早饭 · 家和らぎ"
+            },
+            {
+              "title": "四天王寺",
+              "time": "09:00",
+              "details": "至 11:30。"
+            },
+            {
+              "title": "庆泽园"
+            },
+            {
+              "title": "新世界街区"
+            },
+            {
+              "title": "心斋桥逛街",
+              "time": "12:45",
+              "details": "至 17:45。"
+            },
+            {
+              "title": "晚饭 · 大阪王将"
+            }
+          ]
+        },
+        {
+          "date": "2025-08-07",
+          "mainCity": "大阪",
+          "title": "中之岛看展与梅田旧书店",
+          "activities": [
+            {
+              "title": "跑步",
+              "time": "05:30",
+              "details": "至 07:00。"
+            },
+            {
+              "title": "早饭 · だし茶漬け えん"
+            },
+            {
+              "title": "东洋陶瓷美术馆"
+            },
+            {
+              "title": "国立国际美术馆",
+              "time": "11:00",
+              "details": "至 13:30。"
+            },
+            {
+              "title": "午饭 · 鴨と葱"
+            },
+            {
+              "title": "梅田古旧书店"
+            },
+            {
+              "title": "逛梅田",
+              "time": "15:00",
+              "details": "至 18:00。"
+            },
+            {
+              "title": "晚饭 · Kusaka Curry"
+            },
+            {
+              "title": "健身",
+              "time": "19:30",
+              "details": "至 21:00。"
+            }
+          ]
+        },
+        {
+          "date": "2025-08-08",
+          "mainCity": "大阪",
+          "title": "从大阪飞往上海",
+          "places": [
+            "大阪",
+            "上海"
+          ],
+          "activities": [
+            {
+              "title": "从 Hotel Nikko Osaka 退房",
+              "time": "11:00",
+              "stayId": "nikko-osaka",
+              "details": "最晚 11:00 退房。"
+            },
+            {
+              "title": "飞往上海浦东",
+              "transportId": "return",
+              "transportEvent": "departure"
+            }
+          ]
+        }
+      ],
+      "stays": [
+        {
+          "id": "kyoto-naganoya",
+          "name": "長野家",
+          "city": "京都",
+          "checkIn": "2025-07-25",
+          "checkOut": "2025-07-31",
+          "notes": "整套公寓，距三条商店街步行约 3 分钟。15:00 起入住，最晚 10:00 退房。"
+        },
+        {
+          "id": "kiso-mikawaya",
+          "name": "Kiso Mikawaya",
+          "city": "木曾",
+          "address": "Fukushima 5782, Kiso, 397-0001, Japan",
+          "checkIn": "2025-07-31",
+          "checkOut": "2025-08-01",
+          "notes": "15:00–18:30 入住，06:00–10:00 退房。"
+        },
+        {
+          "id": "ontake-kyukamura",
+          "name": "おんたけ休暇村",
+          "city": "御岳山",
+          "address": "〒397-0201 長野県木曽郡王滝村3159番地25",
+          "checkIn": "2025-08-01",
+          "checkOut": "2025-08-02",
+          "status": "confirmed",
+          "notes": "带独立浴室和卫生间的和洋室。该房型每人加收 2,000 日元。"
+        },
+        {
+          "id": "nikko-osaka",
+          "name": "Hotel Nikko Osaka",
+          "city": "大阪",
+          "address": "1-3-3 Nishishinsaibashi, Chuo Ward, Osaka 542-0086, Japan",
+          "checkIn": "2025-08-02",
+          "checkOut": "2025-08-08",
+          "notes": "15:00–24:00 入住，最晚 11:00 退房。"
+        }
+      ],
+      "notes": [
+        {
+          "title": "记录来源",
+          "details": "逐日活动整理自当时的日历截图。航班和住宿依据订单截图及旅馆确认邮件。"
+        }
+      ],
+      "transport": [
+        {
+          "mode": "flight",
+          "id": "outbound",
+          "airline": "中国东方航空",
+          "flightNumber": "MU772 / MU8649",
+          "departure": {
+            "airport": "AMS",
+            "date": "2025-07-24",
+            "time": "20:15"
+          },
+          "arrival": {
+            "airport": "KIX",
+            "date": "2025-07-25",
+            "time": "18:00"
+          },
+          "notes": "中转 1 次 · 14 小时 45 分 · 经济舱。订单显示其中一段由上海航空（FM）执飞，未列出中转机场及分段时刻。"
+        },
+        {
+          "mode": "flight",
+          "id": "return",
+          "airline": "中国国际航空",
+          "flightNumber": "CA922",
+          "departure": {
+            "airport": "KIX",
+            "date": "2025-08-08",
+            "time": "13:30"
+          },
+          "arrival": {
+            "airport": "PVG",
+            "date": "2025-08-08",
+            "time": "15:10"
+          },
+          "notes": "直飞 · 2 小时 40 分 · 经济舱。到达时间为上海当地时间。"
         }
       ]
     }

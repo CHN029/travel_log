@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="egypt-title">
+  <title id="egypt-title">埃及旅行徽记：镶嵌尖拱、金字塔与尼罗河</title>
+  <defs>
+    <clipPath id="egypt-window">
+      <path d="M32 98V65c0-15 17-24 28-35 11 11 28 20 28 35v33Z"/>
+    </clipPath>
+    <path id="egypt-tile" d="M0-5.8 5.8 0 0 5.8-5.8 0Z"/>
+  </defs>
+
+  <!-- The view through the doorway. -->
+  <g clip-path="url(#egypt-window)">
+    <path fill="#f2ddb6" d="M30 27h60v73H30Z"/>
+    <path fill="#c08c4c" d="m60 42 1.8 4.2L66 48l-4.2 1.8L60 54l-1.8-4.2L54 48l4.2-1.8Z"/>
+    <path fill="#be744b" d="m64 85 12-19 14 19Z"/>
+    <path fill="#dcab5d" d="M36 87 58 54l22 33Z"/>
+    <path fill="#a96c42" d="m58 54 9 33h13Z"/>
+    <path fill="#355b7e" d="M30 89c13-6 23-5 34 0 9 4 17 2 26-2v13H30Z"/>
+    <path fill="none" stroke="#92bbba" stroke-width="2.1" d="M32 95c13-5 24-4 35 0 8 3 14 1 21-2"/>
+  </g>
+
+  <!-- Pointed portal with contrasting archivolt and geometric inlays. -->
+  <path fill="#214c49"
+    d="M10 103V65c0-25 32-35 50-56 18 21 50 31 50 56v38H90V66c0-16-18-26-30-38-12 12-30 22-30 38v37Z"/>
+  <path fill="#d1a063"
+    d="M26 101V66c0-18 20-29 34-43 14 14 34 25 34 43v35h-4V66c0-16-18-26-30-38-12 12-30 22-30 38v35Z"/>
+  <path fill="#347769"
+    d="M13 68c1-21 29-34 47-53 18 19 46 32 47 53h-3c-3-20-26-31-44-49-18 18-41 29-44 49Z"/>
+  <g fill="#c0704c">
+    <use href="#egypt-tile" x="30" y="46"/>
+    <use href="#egypt-tile" x="90" y="46"/>
+    <use href="#egypt-tile" x="19.5" y="82"/>
+    <use href="#egypt-tile" x="100.5" y="82"/>
+  </g>
+  <g fill="#e1ae65">
+    <use href="#egypt-tile" x="45" y="33"/>
+    <use href="#egypt-tile" x="75" y="33"/>
+    <use href="#egypt-tile" x="19.5" y="62"/>
+    <use href="#egypt-tile" x="100.5" y="62"/>
+    <path d="M10 97h20v3H10Zm80 0h20v3H90Z"/>
+  </g>
+</svg>

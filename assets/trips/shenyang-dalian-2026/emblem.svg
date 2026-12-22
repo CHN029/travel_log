@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="liaoning-title">
+  <title id="liaoning-title">沈阳和大连旅行徽记：东塔白塔</title>
+
+  <g transform="translate(4.5 -5.3) scale(1.22)">
+    <!-- Stupa, with a square plinth, rounded body, and stacked spire. -->
+    <path fill="#ded2ba"
+      d="M12 96v-6h5v-6h5V73h5v-6h4c-5-3-7-8-7-13 0-7 5-12 11-16v-6h4l4-16h5l4 16h4v6c6 4 11 9 11 16 0 5-2 10-7 13h4v6h5v11h5v6h5v6Z"/>
+    <path fill="#baaf9b" d="M46 39h10c6 4 11 9 11 15 0 6-3 10-7 13H46c7-4 10-8 10-14 0-5-4-10-10-14ZM48 74h21v10h5v6h5v6H48Z"/>
+    <path fill="#aaa294"
+      d="M44.7 11h1.6v5h-1.6ZM40 23h11v1.5H40Zm-1 5h13v1.5H39Zm-4 8h21v2H35Zm-8 35h37v2H27Zm-10 17h57v2H17Z"/>
+    <path fill="#9d5548" d="M41 54a4.5 4.5 0 0 1 9 0v7h-9Z"/>
+  </g>
+</svg>

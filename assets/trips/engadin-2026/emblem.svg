@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="engadin-title">
+  <title id="engadin-title">恩加丁旅行徽记：雪山与锡尔斯湖</title>
+  <path d="M7 73 26 43l14 13 20-35 22 31 13-13 18 31c-17 8-32 6-48 8-21 2-38 2-58-5Z" fill="#405e70"/>
+  <path d="m43 51 17-30 18 25-10-4-6 7-6-8Zm43-3 9-9 12 19-9-7-6 3ZM18 56l8-13 13 12-10-3-5 6Z" fill="#fffdf5"/>
+  <path d="M7 73 26 43l14 13 20-35 22 31 13-13 18 31" fill="none" stroke="#405e70" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7 74c19-7 33 0 52-5 24-7 36 5 54 1-3 11-27 13-12 22-13 9-30 13-48 11-19-2-36-8-42-15 10-4 10-9-4-14Z" fill="#4d8394"/>
+  <path d="M9 74c17-6 32 0 51-5 23-6 35 5 51 1" fill="none" stroke="#fffdf5" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M40 79q21-5 41 0L62 95Z" fill="#8bb4bb"/>
+  <path d="M21 86h26m28 0h19M39 96h43" fill="none" stroke="#eef8f7" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

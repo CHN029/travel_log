@@ -3,6 +3,7 @@ const params = new URLSearchParams(location.search);
 const labels = { planned: "计划中", completed: "已完成", confirmed: "已确认", tentative: "待确认" };
 const dateFormat = new Intl.DateTimeFormat("zh-CN", { dateStyle: "long", timeZone: "UTC" });
 const weekdayFormat = new Intl.DateTimeFormat("zh-CN", { weekday: "short", timeZone: "UTC" });
+const legacyTicketGroups = new Map([["flights", "flight"], ["trains", "train"], ["ferries", "ferry"]]);
 
 function node(tag, value = "", className = "") {
   const element = document.createElement(tag);
@@ -93,7 +94,12 @@ function list(container, trips) {
   header.append(heading);
   main.append(header);
   const grid = node("div", "", "trip-shelf");
-  for (const trip of trips) {
+  const newestFirst = [...trips].sort((a, b) => {
+    const first = a.dates?.start || a.dates?.end || "";
+    const second = b.dates?.start || b.dates?.end || "";
+    return second.localeCompare(first);
+  });
+  for (const trip of newestFirst) {
     const card = link("", tripUrl(trip.id));
     card.className = "trip-entry";
     const title = node("h2", trip.title);
@@ -134,28 +140,25 @@ function section(main, id, label) {
   return area;
 }
 
-function itemList(parent, items = [], { trip, timeline = false } = {}) {
+function itemList(parent, items = [], { transport = [], timeline = false } = {}) {
   if (!items.length) return;
   const list = timeline ? node("ol", "", "day-timeline") : node("ul", "", "items");
   for (const item of items) {
     const row = node("li");
     const entry = timeline ? node("div", "", "timeline-entry") : row;
-    const train = item.trainId && trip?.trains?.find(train => train.id === item.trainId);
+    const leg = transport.find(leg => leg.id === (item.transportId ?? item[leg.mode + "Id"]));
     if (timeline) {
-      const flight = trip?.flights?.find(flight => flight.id === item.flightId);
-      const time = item.time || flight?.[item.flightEvent]?.time
-        || train?.[item.trainEvent ?? "departure"]?.time;
+      const event = item.transportEvent ?? (leg && item[leg.mode + "Event"]) ?? "departure";
+      const time = item.time || leg?.[event]?.time;
       const marker = node(time ? "time" : "span", time || item.period || "", "timeline-when");
       if (time) marker.dateTime = time;
       row.append(marker, entry);
     }
     const title = timeline ? item.title : [item.time, item.title].filter(Boolean).join(" ");
-    const target = item.flightId ? "#flight-" + item.flightId :
-      item.trainId ? "#train-" + item.trainId :
-      item.stayId ? "#stay-" + item.stayId : "";
-    if (target && trip) entry.append(link(title, target));
+    const target = leg ? "#" + leg.mode + "-" + leg.id : item.stayId ? "#stay-" + item.stayId : "";
+    if (target) entry.append(link(title, target));
     else entry.append(node("strong", title));
-    const status = item.status ?? train?.status;
+    const status = item.status ?? leg?.status;
     if (labels[status]) entry.append(node("span", labels[status], "badge " + status));
     if (item.url && /^https:\/\//i.test(item.url)) entry.append(" ", link("详情", item.url));
     text(entry, "p", item.details);
@@ -164,8 +167,15 @@ function itemList(parent, items = [], { trip, timeline = false } = {}) {
   parent.append(list);
 }
 
-function preparation(main, trip, transportInTicket) {
-  const transport = transportInTicket ? [] : trip.transport ?? [];
+function preparation(main, trip, transport) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const endDate = trip.dates?.end;
+  const ended = endDate
+    ? new Date(endDate + "T00:00:00") < today
+    : trip.status === "completed";
+  if (ended) return;
+
   const checklist = trip.checklist ?? [];
   const notes = trip.notes ?? [];
   if (!transport.length && !checklist.length && !notes.length) return;
@@ -216,8 +226,8 @@ function dateLabel(value) {
 function ticketEndpoint(label, point) {
   const endpoint = node("div", "", "boarding-endpoint");
   endpoint.append(node("span", label, "card-kicker"));
-  if (point.station) {
-    endpoint.append(node("strong", point.stationLabel || point.station, "station-name"));
+  if (point.station || point.port) {
+    endpoint.append(node("strong", point.stationLabel || point.station || point.port, "station-name"));
   } else {
     endpoint.append(node("strong", point.airport, "airport-code"));
   }
@@ -227,20 +237,22 @@ function ticketEndpoint(label, point) {
   return endpoint;
 }
 
-function boardingPass(leg, mode) {
-  const isTrain = mode === "train";
-  const pass = node("article", "", isTrain ? "boarding-pass train-ticket" : "boarding-pass");
+function boardingPass(leg) {
+  const { mode } = leg;
+  const isFlight = mode === "flight";
+  const isFerry = mode === "ferry";
+  const pass = node("article", "", "boarding-pass " + mode + "-ticket");
   pass.id = mode + "-" + leg.id;
   const body = node("div", "", "boarding-main");
   const band = node("div", "", "boarding-band");
-  const ticketLabel = isTrain ? ["火车票", leg.direction].filter(Boolean).join(" · ") : "登机牌";
+  const ticketLabel = isFlight ? "登机牌" : [isFerry ? "船票" : "火车票", leg.direction].filter(Boolean).join(" · ");
   band.append(node("strong", ticketLabel));
-  const service = isTrain ? [leg.operator, leg.trainNumber] : [leg.airline, leg.flightNumber];
+  const service = isFlight ? [leg.airline, leg.flightNumber] : [leg.operator, isFerry ? leg.vessel : leg.trainNumber];
   text(band, "span", service.filter(Boolean).join(" · "));
   const route = node("div", "", "boarding-route");
-  const icon = node("span", isTrain ? "🚆" : "✈", "route-icon");
+  const icon = node("span", isFlight ? "✈" : isFerry ? "🚢" : "🚆", "route-icon");
   icon.setAttribute("aria-hidden", "true");
-  route.append(ticketEndpoint(isTrain ? "出发" : "起飞", leg.departure), icon, ticketEndpoint("抵达", leg.arrival));
+  route.append(ticketEndpoint(isFlight ? "起飞" : "出发", leg.departure), icon, ticketEndpoint("抵达", leg.arrival));
   body.append(band, route);
   text(body, "p", [labels[leg.status], leg.notes].filter(Boolean).join(" · "), "pass-note");
 
@@ -300,7 +312,9 @@ function ticket(parent, id, label, caption, content) {
 }
 
 function openTripAnchor() {
-  const target = document.getElementById(location.hash.slice(1));
+  const id = location.hash.slice(1);
+  const mode = legacyTicketGroups.get(id);
+  const target = document.getElementById(id) || (mode && document.querySelector("#tickets ." + mode + "-ticket"));
   if (!target || !target.closest(".notebook")) return;
   for (let ancestor = target; ancestor; ancestor = ancestor.parentElement) {
     if (ancestor instanceof HTMLDetailsElement) ancestor.open = true;
@@ -353,28 +367,32 @@ function renderTrip(container, trip) {
   gallery(main, trip, trip.featuredPhotoIds, true);
 
   const tickets = node("div", "", "ticket-row");
-  const transportInTicket = !trip.flights?.length && !trip.trains?.length && trip.transport?.length;
+  const transport = trip.transport ?? [];
+  const legs = transport.filter(entry => entry.mode && entry.departure && entry.arrival);
+  for (const [collection, mode] of legacyTicketGroups) {
+    for (const leg of trip[collection] ?? []) {
+      if (!legs.some(entry => entry.mode === mode && entry.id === leg.id)) legs.push({ ...leg, mode });
+    }
+  }
+  legs.sort((a, b) => {
+    const first = (a.departure.date || "9999-12-31") + "T" + (a.departure.time || "24:00");
+    const second = (b.departure.date || "9999-12-31") + "T" + (b.departure.time || "24:00");
+    return first.localeCompare(second);
+  });
+  const transportNotes = transport.filter(entry => !entry.mode);
+  const transportInTicket = !legs.length && transportNotes.length;
   if (transportInTicket) {
-    const transport = node("div", "", "ticket-content");
-    itemList(transport, trip.transport);
-    ticket(tickets, "transport", "交通", trip.transport.length + " 段", transport);
+    const content = node("div", "", "ticket-content");
+    itemList(content, transportNotes);
+    ticket(tickets, "transport", "交通", transportNotes.length + " 段", content);
   }
 
-  if (trip.flights?.length) {
+  if (legs.length) {
     const passes = node("div", "", "boarding-stack");
-    passes.id = "flights";
+    passes.id = "tickets";
     passes.setAttribute("role", "region");
-    passes.setAttribute("aria-label", "机票");
-    passes.append(...trip.flights.map(flight => boardingPass(flight, "flight")));
-    tickets.append(passes);
-  }
-
-  if (trip.trains?.length) {
-    const passes = node("div", "", "boarding-stack");
-    passes.id = "trains";
-    passes.setAttribute("role", "region");
-    passes.setAttribute("aria-label", "火车票");
-    passes.append(...trip.trains.map(train => boardingPass(train, "train")));
+    passes.setAttribute("aria-label", "交通票券");
+    passes.append(...legs.map(boardingPass));
     tickets.append(passes);
   }
 
@@ -411,7 +429,7 @@ function renderTrip(container, trip) {
     summary.append(heading);
     const body = node("div", "", "day-body");
     text(body, "p", day.places?.join(" · "), "meta");
-    itemList(body, day.activities, { trip, timeline: true });
+    itemList(body, day.activities, { transport: legs, timeline: true });
     if (day.notes) {
       const note = node("aside", "", "day-note");
       note.append(node("strong", "当天备注"), node("p", day.notes));
@@ -422,7 +440,7 @@ function renderTrip(container, trip) {
     plan.append(entry);
   });
 
-  preparation(main, trip, transportInTicket);
+  preparation(main, trip, transportInTicket ? [] : transportNotes);
   container.replaceChildren(main);
   openTripAnchor();
 }
