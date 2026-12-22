@@ -106,8 +106,17 @@ function list(container, trips) {
     title.id = "trip-title-" + trip.id;
     card.setAttribute("aria-labelledby", title.id);
     const art = node("div", "", "trip-entry-art");
-    const cover = photo(trip, trip.featuredPhotoIds?.[0], { showCaption: false });
-    if (cover) art.append(cover);
+    const artwork = assetUrl(trip.postcardArtwork);
+    if (artwork) {
+      const illustration = node("img", "", "trip-entry-illustration");
+      illustration.src = artwork;
+      illustration.alt = "";
+      illustration.loading = "lazy";
+      art.append(illustration);
+    } else {
+      const cover = photo(trip, trip.featuredPhotoIds?.[0], { showCaption: false });
+      if (cover) art.append(cover);
+    }
     const stamp = node("div", "", "trip-entry-stamp");
     const emblem = assetUrl(trip.emblem);
     if (emblem) {

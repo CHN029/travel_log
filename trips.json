@@ -818,6 +818,7 @@
     {
       "id": "shenyang-dalian-2026",
       "emblem": "assets/trips/shenyang-dalian-2026/emblem.svg?v=14",
+      "postcardArtwork": "assets/trips/shenyang-dalian-2026/dazheng-hall-paper.webp",
       "title": "沈阳和大连",
       "status": "completed",
       "dates": {
@@ -1088,6 +1089,7 @@
     {
       "id": "engadin-2026",
       "emblem": "assets/trips/engadin-2026/emblem.svg",
+      "postcardArtwork": "assets/trips/engadin-2026/engadin-snow-paper.webp",
       "title": "恩加丁徒步",
       "status": "completed",
       "dates": {
@@ -1286,6 +1288,7 @@
     {
       "id": "paris-2026",
       "emblem": "assets/trips/paris-2026/emblem.svg",
+      "postcardArtwork": "assets/trips/paris-2026/louvre-night-paper.webp",
       "title": "巴黎 · 卢浮宫",
       "status": "completed",
       "dates": {
@@ -1448,6 +1451,7 @@
     {
       "id": "egypt-2025",
       "emblem": "assets/trips/egypt-2025/emblem.svg?v=4",
+      "postcardArtwork": "assets/trips/egypt-2025/giza-pyramid-paper.webp",
       "title": "开罗与亚历山大",
       "status": "completed",
       "dates": {
@@ -1830,6 +1834,7 @@
     {
       "id": "japan-2025",
       "emblem": "assets/trips/japan-2025/emblem.svg?v=2",
+      "postcardArtwork": "assets/trips/japan-2025/temple-courtyard-paper.webp",
       "title": "近畿・信濃",
       "status": "completed",
       "dates": {
