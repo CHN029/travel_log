@@ -97,10 +97,9 @@ body:has(.notebook) {
 .notebook .meta, .notebook .items p, .notebook figcaption { color: var(--quiet); }
 body:has(.trip-index) { min-height: 100dvh; }
 .trip-index {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  --paper-shadow: 0 3px 5px #55382024, 0 9px 14px -9px #55382076;
+  --postcard-edge: 0 1px 0 #e5d7c0;
   max-width: none;
-  height: 100dvh;
   padding: 0;
 }
 .index-heading {
@@ -111,13 +110,6 @@ body:has(.trip-index) { min-height: 100dvh; }
   width: clamp(4.5rem, 12vw, 6.4rem);
   height: auto;
   margin-inline: auto;
-}
-.trip-window {
-  overflow: hidden auto;
-  overscroll-behavior-y: contain;
-  scroll-padding-top: 1.75rem;
-  scrollbar-width: thin;
-  mask-image: linear-gradient(to bottom, transparent, #000 1.35rem);
 }
 .trip-shelf {
   display: grid;
@@ -131,7 +123,7 @@ body:has(.trip-index) { min-height: 100dvh; }
   position: relative;
   min-width: 0;
   margin-inline-end: 6%;
-  box-shadow: 0 2px 0 #e5d7c0, 0 5px 8px #55382024, 0 14px 22px -12px #55382076;
+  box-shadow: var(--postcard-edge), var(--paper-shadow);
   text-decoration: none;
   color: var(--ink);
   rotate: -3deg;
@@ -142,7 +134,7 @@ body:has(.trip-index) { min-height: 100dvh; }
 }
 .trip-index .trip-entry:hover, .trip-index .trip-entry:focus-visible {
   z-index: 1;
-  box-shadow: 0 2px 0 #e5d7c0, 0 7px 12px #55382029, 0 18px 26px -12px #55382080;
+  box-shadow: var(--postcard-edge), 0 5px 8px #55382029, 0 12px 18px -9px #55382080;
 }
 @media (min-width: 45rem) {
   .trip-shelf {
@@ -213,17 +205,6 @@ body:has(.trip-index) { min-height: 100dvh; }
   pointer-events: none;
   background: url("assets/planning-envelope-back.webp") center top / 100% 14.5% no-repeat;
 }
-.trip-planning::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: auto 2% -.3rem;
-  height: .85rem;
-  border-radius: 50%;
-  background: #4d352550;
-  filter: blur(.36rem);
-  pointer-events: none;
-}
 .trip-planning-cards {
   display: flex;
   flex-direction: column;
@@ -251,7 +232,7 @@ body:has(.trip-index) { min-height: 100dvh; }
   inset: 0;
   border-radius: inherit;
   background: url("assets/planning-envelope.webp?v=11") center / 100% 100% no-repeat;
-  filter: brightness(1.025);
+  filter: brightness(1.025) drop-shadow(0 5px 4px #55382024) drop-shadow(0 8px 7px #55382028);
 }
 .trip-envelope::after {
   content: "";
@@ -259,7 +240,7 @@ body:has(.trip-index) { min-height: 100dvh; }
   inset: 0;
   background:
     url("assets/planning-stamp-box.webp") right 5% top 12% / 15% auto no-repeat,
-    url("assets/planning-airmail.webp") left 13% bottom 16% / 23% auto no-repeat;
+    url("assets/planning-airmail.webp") left 8% bottom 16% / 23% auto no-repeat;
   pointer-events: none;
 }
 .trip-index .trip-planning .trip-entry {
@@ -268,7 +249,7 @@ body:has(.trip-index) { min-height: 100dvh; }
   width: calc(100% - var(--card-inset));
   margin: 0;
   rotate: -1.5deg;
-  box-shadow: 0 -4px 6px -4px #50351e49, 0 2px 0 #e5d7c0, 0 5px 8px #55382024;
+  box-shadow: 0 -4px 6px -4px #50351e49, var(--postcard-edge), 0 5px 8px #55382024;
 }
 .trip-index .trip-planning .trip-entry:first-child { margin-top: .5rem; }
 .trip-index .trip-planning .trip-entry + .trip-entry {

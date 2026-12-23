@@ -107,7 +107,6 @@ function list(container, trips) {
   heading.append(wordmark);
   header.append(heading);
   main.append(header);
-  const viewport = node("div", "", "trip-window");
   const grid = node("div", "", "trip-shelf");
   const planned = node("section", "", "trip-planning");
   planned.setAttribute("aria-label", "计划中的旅行");
@@ -150,21 +149,20 @@ function list(container, trips) {
     const envelope = node("button", "", "trip-envelope");
     envelope.type = "button";
     envelope.setAttribute("aria-controls", plannedCards.id);
-    envelope.setAttribute("aria-expanded", "true");
-    envelope.setAttribute("aria-label", "收起计划中的旅行");
-    envelope.addEventListener("click", () => {
-      const collapsed = planned.classList.toggle("is-collapsed");
+    function setCollapsed(collapsed) {
+      planned.classList.toggle("is-collapsed", collapsed);
       plannedCards.toggleAttribute("inert", collapsed);
       plannedCards.setAttribute("aria-hidden", String(collapsed));
       envelope.setAttribute("aria-expanded", String(!collapsed));
       envelope.setAttribute("aria-label", collapsed ? "展开计划中的旅行" : "收起计划中的旅行");
-    });
+    }
+    setCollapsed(true);
+    envelope.addEventListener("click", () => setCollapsed(!planned.classList.contains("is-collapsed")));
     planned.append(plannedCards, envelope);
     grid.prepend(planned);
   }
   if (!trips.length) grid.append(node("p", "暂无旅行记录。"));
-  viewport.append(grid);
-  main.append(viewport);
+  main.append(grid);
   container.replaceChildren(main);
 }
 
