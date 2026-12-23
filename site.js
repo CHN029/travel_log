@@ -81,6 +81,20 @@ function gallery(parent, trip, ids = [], featured = false) {
   }
 }
 
+function tripHasEnded(trip) {
+  const endDate = trip.dates?.end;
+  if (!endDate) return trip.status === "completed";
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return new Date(endDate + "T00:00:00") < today;
+}
+
+function tripIsUpcoming(trip, today) {
+  if (trip.status !== "planned") return false;
+  const start = trip.dates?.start;
+  return start ? new Date(start + "T00:00:00") > today : !tripHasEnded(trip);
+}
+
 function list(container, trips) {
   const main = node("main", "", "notebook trip-index");
   const header = node("header", "", "index-heading");
@@ -93,7 +107,13 @@ function list(container, trips) {
   heading.append(wordmark);
   header.append(heading);
   main.append(header);
+  const viewport = node("div", "", "trip-window");
   const grid = node("div", "", "trip-shelf");
+  const planned = node("section", "", "trip-planning");
+  planned.setAttribute("aria-label", "计划中的旅行");
+  const plannedCards = node("div", "", "trip-planning-cards");
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
   const newestFirst = [...trips].sort((a, b) => {
     const first = a.dates?.start || a.dates?.end || "";
     const second = b.dates?.start || b.dates?.end || "";
@@ -122,10 +142,29 @@ function list(container, trips) {
     text(copy, "p", dateRange(trip.dates?.start, trip.dates?.end), "trip-entry-dates");
     art.append(copy);
     card.append(art);
-    grid.append(card);
+    const shelf = tripIsUpcoming(trip, today) ? plannedCards : grid;
+    shelf.append(card);
+  }
+  if (plannedCards.childElementCount) {
+    plannedCards.id = "planned-postcards";
+    const envelope = node("button", "", "trip-envelope");
+    envelope.type = "button";
+    envelope.setAttribute("aria-controls", plannedCards.id);
+    envelope.setAttribute("aria-expanded", "true");
+    envelope.setAttribute("aria-label", "收起计划中的旅行");
+    envelope.addEventListener("click", () => {
+      const collapsed = planned.classList.toggle("is-collapsed");
+      plannedCards.toggleAttribute("inert", collapsed);
+      plannedCards.setAttribute("aria-hidden", String(collapsed));
+      envelope.setAttribute("aria-expanded", String(!collapsed));
+      envelope.setAttribute("aria-label", collapsed ? "展开计划中的旅行" : "收起计划中的旅行");
+    });
+    planned.append(plannedCards, envelope);
+    grid.prepend(planned);
   }
   if (!trips.length) grid.append(node("p", "暂无旅行记录。"));
-  main.append(grid);
+  viewport.append(grid);
+  main.append(viewport);
   container.replaceChildren(main);
 }
 
@@ -165,13 +204,7 @@ function itemList(parent, items = [], { transport = [], timeline = false } = {})
 }
 
 function preparation(main, trip, transport) {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const endDate = trip.dates?.end;
-  const ended = endDate
-    ? new Date(endDate + "T00:00:00") < today
-    : trip.status === "completed";
-  if (ended) return;
+  if (tripHasEnded(trip)) return;
 
   const checklist = trip.checklist ?? [];
   const notes = trip.notes ?? [];
@@ -332,10 +365,12 @@ function decorateCover(header, trip) {
   }
   const artwork = assetUrl(trip.postcardArtwork);
   if (artwork) {
-    const image = node("img", "", "cover-illustration");
+    const illustration = node("div", "", "cover-illustration");
+    const image = node("img");
     image.src = artwork;
     image.alt = "";
-    header.append(image);
+    illustration.append(image);
+    header.append(illustration);
     return;
   }
   if (!background) {
