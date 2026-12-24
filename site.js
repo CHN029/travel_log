@@ -339,7 +339,7 @@ function roomKeys(stays) {
   panel.tabIndex = 0;
   const shell = node("div", "", "key-shell");
   const artwork = node("img", "", "key-art");
-  artwork.src = "assets/room-key-sleeve.webp?v=5";
+  artwork.src = "assets/room-key-sleeve.webp?v=6";
   artwork.alt = "";
   artwork.width = 1285;
   artwork.height = 499;

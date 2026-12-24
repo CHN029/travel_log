@@ -478,7 +478,15 @@ body:has(.trip-index) { min-height: 100dvh; }
   .flight-time { margin-block: .1rem; }
 }
 .key-dates time { font: 800 .98rem/1.3 ui-monospace, monospace; color: var(--ink); }
-.room-key { isolation: isolate; container-type: inline-size; width: min(94%, 33.5rem); min-width: 0; margin-inline: auto; padding-top: .22rem; }
+.room-key {
+  isolation: isolate;
+  container-type: inline-size;
+  width: min(94%, 33.5rem);
+  min-width: 0;
+  margin-inline: auto;
+  padding-top: .22rem;
+  rotate: 1.35deg;
+}
 .key-cards {
   --key-peek: clamp(2rem, 10.1cqw, 2.35rem);
   --key-insertion: max(.95rem, 5.1cqw + .4rem);
@@ -504,7 +512,7 @@ body:has(.trip-index) { min-height: 100dvh; }
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 1px 2px #55382027) drop-shadow(0 3px 4px #55382018);
+  filter: sepia(.17) drop-shadow(0 1px 2px #55382027) drop-shadow(0 3px 4px #55382018);
 }
 .key-face {
   --key-card-art: url("assets/room-key-green.webp");
