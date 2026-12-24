@@ -43,7 +43,7 @@ can serve as the style reference for the brushwork.
 - Add the relative path to `postcardArtwork` on the trip in `trips.json`.
   This field supplies the artwork for the home card and trip header. With
   the field omitted, the first featured photo can fill those placements.
-  The emblem and the trip’s photo gallery use their own fields.
+  The trip’s photo gallery uses its own fields.
 
 ```json
 {

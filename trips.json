@@ -2,8 +2,6 @@
   "trips": [
     {
       "id": "morocco-2026",
-      "coverBackground": "assets/trips/morocco-2026/cover-background.svg",
-      "emblem": "assets/trips/morocco-2026/emblem.svg",
       "title": "摩洛哥",
       "status": "planned",
       "dates": {
@@ -15,7 +13,7 @@
         "拉巴特",
         "马拉喀什"
       ],
-      "summary": "沿着大西洋海岸走进老城与红土庭院，再挑一个晴天去高阿特拉斯山脉。",
+      "summary": "沿着大西洋海岸走进老城与红土庭院，再去高阿特拉斯山脉看看山谷与村落。",
       "days": [
         {
           "date": "2026-12-26",
@@ -27,28 +25,62 @@
           ],
           "activities": [
             {
-              "title": "飞抵卡萨布兰卡",
+              "title": "飞抵卡萨布兰卡穆罕默德五世机场",
               "transportId": "outbound",
-              "transportEvent": "arrival"
+              "transportEvent": "arrival",
+              "status": "confirmed"
             },
             {
-              "title": "哈桑二世清真寺",
-              "period": "下午"
+              "time": "12:00",
+              "title": "办理入境手续和取现金",
+              "details": "预计 12:00–12:40。"
             },
             {
-              "title": "海滨散步"
+              "time": "12:40",
+              "title": "打车直奔哈桑二世清真寺",
+              "details": "预计 13:30 抵达。"
             },
             {
-              "title": "晚间火车赴拉巴特",
+              "time": "14:00",
+              "title": "哈桑二世清真寺室内导览",
+              "status": "tentative",
+              "details": "目标场次为 14:00–15:00，门票现场购买。"
+            },
+            {
+              "time": "15:00",
+              "title": "参观清真寺外部广场，沿海滨散步",
+              "details": "约半小时，可按现场时间调整。"
+            },
+            {
+              "time": "15:30",
+              "title": "前往 Casa Port 火车站"
+            },
+            {
+              "time": "16:00",
+              "title": "乘 ONCF TNR 前往拉巴特",
+              "status": "tentative",
+              "details": "从 Casa Port 到 Rabat Ville，计划在 16:00–17:00 之间出发。火车票现场购买，班次按当天情况选。"
+            },
+            {
+              "period": "抵达后",
+              "title": "在 Rabat Ville 购买 12 月 28 日去马拉喀什的车票",
+              "details": "两张票，首选 15:34 的 Al Atlas 122，备选 16:34 的 Al Atlas 124。以车站实际售票为准。"
+            },
+            {
+              "title": "入住 Riad el Wazania",
               "period": "傍晚",
-              "status": "tentative"
+              "stayId": "rabat-riad",
+              "status": "confirmed",
+              "details": "计划在 19:00 晚餐前办理入住。"
             },
             {
-              "title": "入住拉巴特庭院旅馆",
-              "stayId": "rabat-riad"
+              "time": "19:00",
+              "title": "在 Dar Rbatia 吃晚餐",
+              "status": "confirmed",
+              "details": "已预约。"
             }
           ],
-          "notes": "11:50 落地后进市区。时间充裕的话，试着赶上哈桑二世清真寺的冬季末场室内导览。若来不及，就看看建筑外观、沿海散步，再去拉巴特。"
+          "notes": "如果赶不上室内导览，就参观建筑外观和海滨，再去拉巴特。"
         },
         {
           "date": "2026-12-27",
@@ -59,22 +91,56 @@
           ],
           "activities": [
             {
-              "title": "哈桑塔"
+              "time": "08:30",
+              "title": "老城早餐、喝薄荷茶、逛市集",
+              "details": "约至 10:00。"
             },
             {
-              "title": "穆罕默德五世陵墓"
+              "time": "10:00",
+              "title": "从 Bab El Had 城门穿过老城",
+              "details": "沿领事街一带向北走，前往乌达雅堡。"
             },
             {
-              "title": "乌达雅堡"
+              "time": "11:00",
+              "title": "乌达雅堡与安达卢西亚花园",
+              "details": "逛蓝白小巷和城堡内的花园，约至 12:30。"
             },
             {
-              "title": "安达卢西亚花园"
+              "title": "国家饰品博物馆（可选）",
+              "details": "博物馆在乌达雅堡内。想去的话预留 45–60 分钟，可现场购票，并顺延午餐。"
             },
             {
-              "title": "老城"
+              "time": "12:30",
+              "title": "海滨散步、午餐",
+              "details": "约至 13:30，可按博物馆参观时间调整。"
+            },
+            {
+              "time": "13:30",
+              "title": "沿布雷格雷格河畔步行",
+              "details": "沿河往哈桑塔方向走，可以眺望对岸萨累。"
+            },
+            {
+              "time": "14:30",
+              "title": "哈桑塔与穆罕默德五世陵墓",
+              "details": "约至 15:30。"
+            },
+            {
+              "time": "15:45",
+              "title": "圣彼得大教堂与法国新城区（可选）",
+              "details": "有余裕就逛教堂外观和穆罕默德五世大道。教堂下午能否入内待确认。"
+            },
+            {
+              "time": "19:00",
+              "title": "在 Dinarjat 吃晚餐",
+              "status": "confirmed",
+              "details": "已预约。地址：6 Rue Belgnaoui, Rabat Medina。"
+            },
+            {
+              "period": "饭后",
+              "title": "夜游老城"
             }
           ],
-          "notes": "从哈桑塔和陵墓逛到乌达雅堡的蓝白小巷，再沿布雷格雷格河散步。"
+          "notes": "先从老城走到乌达雅堡，再沿海滨和河畔去哈桑塔与陵墓。当天按步行节奏调整，饰品博物馆和新城区都是可选。"
         },
         {
           "date": "2026-12-28",
@@ -86,88 +152,231 @@
           ],
           "activities": [
             {
-              "title": "舍拉古城（Chellah）"
+              "time": "08:00",
+              "title": "早餐、退房",
+              "stayId": "rabat-riad",
+              "details": "提前问旅馆是否可以在退房后寄存背包。"
             },
             {
-              "title": "萨累（可选）"
+              "time": "09:00",
+              "title": "舍拉古城（Chellah）",
+              "details": "计划参观至 11:00。"
             },
             {
-              "title": "直达火车 · 约 4 小时"
+              "time": "11:30",
+              "title": "历史与文明博物馆",
+              "details": "计划参观至 13:30。"
             },
             {
-              "title": "入住马拉喀什庭院旅馆",
-              "stayId": "marrakech-riad"
+              "time": "13:30",
+              "title": "午餐"
+            },
+            {
+              "time": "14:30",
+              "title": "取背包，前往 Rabat Ville 火车站",
+              "details": "按首选班次计划 15:10 左右到站。"
+            },
+            {
+              "time": "15:34",
+              "title": "乘 Al Atlas 122 前往马拉喀什（首选）",
+              "status": "tentative",
+              "details": "Rabat Ville 15:34 → Marrakech 19:38，直达。备选 Al Atlas 124，16:34 → 20:38。计划 26 日在 Rabat Ville 购票，以实际售票时刻和余票为准。"
+            },
+            {
+              "period": "晚上",
+              "title": "入住 Riad La Gazelle du Sud、晚餐",
+              "stayId": "marrakech-riad",
+              "details": "如果搭乘首选班次，预计 20:15 左右入住。换乘备选班次时顺延。"
             }
           ],
-          "notes": "退房后参观舍拉古城遗址。有余裕再过河去萨累，之后取背包，下午或傍晚搭直达火车赴马拉喀什入住。"
+          "notes": "上午先逛舍拉古城，再到历史与文明博物馆。午餐后取背包去车站，按实际车次调整时间。"
         },
         {
           "date": "2026-12-29",
-          "mainCity": "马拉喀什",
-          "title": "老城建筑与市集",
+          "mainCity": "伊姆利尔",
+          "title": "高阿特拉斯山与伊姆利尔村落",
           "places": [
-            "马拉喀什或伊姆利尔"
+            "高阿特拉斯山脉",
+            "伊姆利尔",
+            "马拉喀什"
           ],
-          "swapGroup": "imlil-weather",
           "activities": [
             {
-              "title": "本优素福经学院"
+              "time": "08:00",
+              "title": "在 Riad 吃早餐"
             },
             {
-              "title": "传统市集"
+              "time": "09:00",
+              "title": "高阿特拉斯山私人一日游",
+              "status": "confirmed",
+              "details": "已预订，两人，英语向导，约 7 小时。09:00 为预计出发时间，具体接车时间和地点待确认。"
             },
             {
-              "title": "黄昏的德吉玛广场"
+              "period": "上午",
+              "title": "沿途欣赏山谷与柏柏尔村落"
+            },
+            {
+              "period": "中午",
+              "title": "伊姆利尔山谷徒步、到当地人家吃午餐"
+            },
+            {
+              "period": "下午",
+              "title": "山村观光、喝薄荷茶"
+            },
+            {
+              "time": "16:00",
+              "title": "返回马拉喀什",
+              "details": "预计 16:00–17:00 抵达。"
+            },
+            {
+              "time": "17:00",
+              "title": "回 Riad 休息",
+              "details": "约至 18:30，视返程时间调整。"
+            },
+            {
+              "time": "19:00",
+              "title": "Tanjia Secrets 晚餐",
+              "status": "tentative",
+              "details": "待预约。可以试试马拉喀什陶罐炖肉。"
+            },
+            {
+              "period": "晚上",
+              "title": "老城自由散步"
             }
           ],
-          "notes": "12 月 29 日和 30 日选天气更好的一天去伊姆利尔。留在马拉喀什的那天，逛老城北部的建筑和手工艺市集。"
+          "notes": "27 日复查伊姆利尔天气，向行程方确认接车、步道和积雪情况。"
         },
         {
           "date": "2026-12-30",
-          "mainCity": "伊姆利尔",
-          "title": "伊姆利尔山谷一日游",
-          "places": [
-            "高阿特拉斯山脉或马拉喀什"
-          ],
-          "swapGroup": "imlil-weather",
-          "activities": [
-            {
-              "title": "伊姆利尔（Imlil）"
-            },
-            {
-              "title": "阿鲁姆德村（Aroumd）"
-            },
-            {
-              "title": "当地向导"
-            },
-            {
-              "title": "冬季保暖衣物"
-            }
-          ],
-          "notes": "考虑包车或参加小团。在向导带领下走 2–3 小时的轻徒步路线，在山村吃午饭。如 29 日能见度和路况更好，就交换两天的行程。"
-        },
-        {
-          "date": "2026-12-31",
           "mainCity": "马拉喀什",
-          "title": "宫殿与跨年夜",
+          "title": "王朝历史与皇家古城",
           "places": [
             "马拉喀什"
           ],
           "activities": [
             {
-              "title": "巴伊亚宫"
+              "time": "08:00",
+              "title": "老城早餐、杰马夫纳广场晨景"
             },
             {
+              "time": "08:30",
+              "title": "库图比亚清真寺外观与周边花园"
+            },
+            {
+              "time": "09:15",
+              "title": "巴布阿格瑙城门与 Kasbah 皇家城区"
+            },
+            {
+              "time": "09:30",
               "title": "萨阿德王朝陵墓"
             },
             {
-              "title": "巴迪宫"
+              "time": "10:30",
+              "title": "巴迪宫遗址"
             },
             {
-              "title": "跨年晚餐"
+              "time": "12:00",
+              "title": "Mellah 犹太区与 Lazama 犹太会堂"
+            },
+            {
+              "time": "13:00",
+              "title": "午餐、喝茶"
+            },
+            {
+              "time": "14:15",
+              "title": "巴伊亚宫"
+            },
+            {
+              "time": "16:00",
+              "title": "逛老城市集、自由散步或回 Riad 休息"
+            },
+            {
+              "time": "19:30",
+              "title": "Dar Essalam 传统宫殿晚餐",
+              "status": "tentative",
+              "details": "待预约。订位时可顺便确认晚间表演。"
+            },
+            {
+              "time": "21:30",
+              "title": "杰马夫纳广场夜游"
             }
+          ]
+        },
+        {
+          "date": "2026-12-31",
+          "mainCity": "马拉喀什",
+          "title": "老城手工艺与跨年饺子",
+          "places": [
+            "马拉喀什"
           ],
-          "notes": "慢逛老城南部，留点时间体验传统浴场或在屋顶露台歇一歇。跨年晚餐建议提前订位。"
+          "activities": [
+            {
+              "time": "08:00",
+              "title": "在 Riad 吃早餐",
+              "details": "约至 09:00。"
+            },
+            {
+              "time": "09:15",
+              "title": "本优素福古兰经学校",
+              "details": "约至 10:15。"
+            },
+            {
+              "time": "10:15",
+              "title": "穆拉比特圆顶遗址",
+              "status": "tentative",
+              "details": "约至 10:45，开放情况待确认。"
+            },
+            {
+              "time": "10:45",
+              "title": "逛传统手工艺集市",
+              "details": "约至 11:50。"
+            },
+            {
+              "time": "12:00",
+              "title": "烤羊巷 Méchoui 午餐",
+              "details": "约至 13:00。"
+            },
+            {
+              "time": "13:15",
+              "title": "秘密花园与观景塔",
+              "details": "约至 14:45。"
+            },
+            {
+              "time": "14:45",
+              "title": "喝下午茶，返回 Riad",
+              "details": "约至 15:30。"
+            },
+            {
+              "time": "15:30",
+              "title": "双人私人 Hammam",
+              "status": "tentative",
+              "details": "计划 15:30–17:30，待向 Riad 预约。"
+            },
+            {
+              "time": "17:30",
+              "title": "休息、整理行李",
+              "details": "约至 18:15。"
+            },
+            {
+              "time": "18:15",
+              "title": "前往西域楼兰"
+            },
+            {
+              "time": "19:00",
+              "title": "西域楼兰新疆菜与跨年饺子",
+              "status": "confirmed",
+              "details": "已预约，计划吃到 20:30。"
+            },
+            {
+              "time": "20:30",
+              "title": "返回 Riad",
+              "details": "预计 21:30 前抵达。"
+            },
+            {
+              "time": "22:00",
+              "title": "休息，准备次日早班飞机"
+            }
+          ]
         },
         {
           "date": "2027-01-01",
@@ -245,20 +454,20 @@
           "notes": "直飞 · 需安排清晨送机"
         },
         {
-          "title": "卡萨布兰卡机场 → 市区",
-          "details": "预留 60–90 分钟办理入境手续和前往市区。清真寺参观按抵达时间调整。"
+          "title": "卡萨布兰卡机场 → 哈桑二世清真寺",
+          "details": "落地后办理入境手续、取现金，再直接打车。预计 12:40 出发，13:30 抵达。"
         },
         {
-          "title": "卡萨布兰卡 → 拉巴特",
-          "details": "计划搭乘晚间 ONCF 火车，确定当天路线后再选上车站。"
+          "title": "Casa Port → Rabat Ville",
+          "details": "参观清真寺后，从 Casa Port 搭乘 ONCF TNR。计划 16:00–17:00 之间出发，现场购票。"
         },
         {
-          "title": "拉巴特 → 马拉喀什",
-          "details": "直达火车约 4 小时。确认时刻后，选下午或傍晚合适的班次。"
+          "title": "Rabat Ville → Marrakech",
+          "details": "12 月 28 日首选 Al Atlas 122（15:34–19:38），备选 Al Atlas 124（16:34–20:38）。计划 26 日抵达 Rabat Ville 后买两张票，具体以车站实际售票为准。"
         },
         {
           "title": "马拉喀什 → 伊姆利尔",
-          "details": "考虑小团或包车，请当地向导同行。单程车程约 1.5–2 小时。"
+          "details": "12 月 29 日已预订往返私人团，预计 09:00 左右出发。具体接车时间和地点待确认。"
         },
         {
           "title": "旅馆 → 马拉喀什机场",
@@ -267,19 +476,35 @@
       ],
       "checklist": [
         {
-          "title": "12 月 26 日前往拉巴特的 ONCF 火车",
+          "title": "12 月 26 日现场购买 Casa Port → Rabat Ville 火车票",
           "status": "tentative"
         },
         {
-          "title": "12 月 28 日前往马拉喀什的直达火车",
+          "title": "12 月 26 日抵达 Rabat Ville 后，购买 28 日去马拉喀什的两张车票",
           "status": "tentative"
         },
         {
-          "title": "可灵活改期的伊姆利尔向导或一日团",
+          "title": "确认 29 日伊姆利尔私人团的接车时间和地点",
           "status": "tentative"
         },
         {
-          "title": "跨年晚餐",
+          "title": "27 日复查伊姆利尔山区天气",
+          "status": "tentative"
+        },
+        {
+          "title": "预约 29 日 19:00 Tanjia Secrets 晚餐",
+          "status": "tentative"
+        },
+        {
+          "title": "预约 30 日 19:30 Dar Essalam 晚餐",
+          "status": "tentative"
+        },
+        {
+          "title": "确认 31 日穆拉比特圆顶遗址开放情况",
+          "status": "tentative"
+        },
+        {
+          "title": "预约 31 日 15:30 双人私人 Hammam",
           "status": "tentative"
         },
         {
@@ -308,7 +533,11 @@
           "title": "留意插座类型，多数地方可用 C 型或 E 型"
         },
         {
-          "title": "离线地图、eSIM 或漫游套餐、充电宝"
+          "title": "出发前在荷兰安装摩洛哥 eSIM",
+          "details": "提前安装，抵达摩洛哥后启用。"
+        },
+        {
+          "title": "离线地图、充电宝"
         },
         {
           "title": "少量摩洛哥迪拉姆现金，用于小额消费"
@@ -318,26 +547,6 @@
         }
       ],
       "notes": [
-        {
-          "title": "伊姆利尔怎么择日",
-          "details": "提前 48–72 小时查看山间预报和通行信息。29 日与 30 日择一天去伊姆利尔，另一天留在城里。请当地向导根据积雪和结冰情况选路线。"
-        },
-        {
-          "title": "伊姆利尔参考时间",
-          "details": "08:30 从马拉喀什出发 · 10:00 抵达伊姆利尔 · 10:30 向导带队走山谷 · 13:00 山村午餐 · 16:00 启程返回 · 17:30 马拉喀什"
-        },
-        {
-          "title": "12 月 27 日",
-          "details": "开始留意高阿特拉斯山脉天气预报。"
-        },
-        {
-          "title": "12 月 28 日",
-          "details": "向行程方询问道路、积雪及步道情况。"
-        },
-        {
-          "title": "12 月 29 日或 30 日",
-          "details": "选天气更好的一天去伊姆利尔，保留互换安排。"
-        },
         {
           "title": "交通",
           "details": "火车班次、景点开放时间和山区路况待确认，临近出发时再查。"
@@ -350,7 +559,6 @@
     },
     {
       "id": "paris-2027",
-      "emblem": "assets/trips/paris-2027/emblem.svg",
       "title": "巴黎",
       "status": "planned",
       "dates": {
@@ -467,7 +675,6 @@
     },
     {
       "id": "gansu-2027",
-      "emblem": "assets/trips/gansu-2027/emblem.svg",
       "title": "甘肃河西走廊",
       "status": "planned",
       "dates": {
@@ -817,7 +1024,6 @@
     },
     {
       "id": "shenyang-dalian-2026",
-      "emblem": "assets/trips/shenyang-dalian-2026/emblem.svg?v=14",
       "postcardArtwork": "assets/trips/shenyang-dalian-2026/dazheng-hall-paper.webp?v=2",
       "title": "沈阳和大连",
       "status": "completed",
@@ -1088,7 +1294,6 @@
     },
     {
       "id": "engadin-2026",
-      "emblem": "assets/trips/engadin-2026/emblem.svg",
       "postcardArtwork": "assets/trips/engadin-2026/engadin-snow-paper.webp?v=2",
       "title": "徒步恩加丁",
       "status": "completed",
@@ -1287,7 +1492,6 @@
     },
     {
       "id": "paris-2026",
-      "emblem": "assets/trips/paris-2026/emblem.svg",
       "postcardArtwork": "assets/trips/paris-2026/louvre-night-paper.webp?v=2",
       "title": "卢浮宫三日",
       "status": "completed",
@@ -1450,7 +1654,6 @@
     },
     {
       "id": "egypt-2025",
-      "emblem": "assets/trips/egypt-2025/emblem.svg?v=4",
       "postcardArtwork": "assets/trips/egypt-2025/giza-pyramid-paper.webp?v=2",
       "title": "开罗到亚历山大",
       "status": "completed",
@@ -1833,7 +2036,6 @@
     },
     {
       "id": "japan-2025",
-      "emblem": "assets/trips/japan-2025/emblem.svg?v=2",
       "postcardArtwork": "assets/trips/japan-2025/temple-courtyard-paper.webp?v=2",
       "title": "京阪信濃",
       "status": "completed",

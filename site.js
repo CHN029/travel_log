@@ -253,15 +253,18 @@ function dateLabel(value) {
 
 function ticketEndpoint(label, point) {
   const endpoint = node("div", "", "boarding-endpoint");
-  endpoint.append(node("span", label, "card-kicker"));
+  endpoint.append(node("span", label, "boarding-label"));
   if (point.station || point.port) {
     endpoint.append(node("strong", point.stationLabel || point.station || point.port, "station-name"));
   } else {
     endpoint.append(node("strong", point.airport, "airport-code"));
   }
   endpoint.append(node("span", point.time || "时间未填写", "flight-time"));
-  if (point.stationLabel) text(endpoint, "small", point.station, "station-original");
-  text(endpoint, "small", date(point.date));
+  if (point.date) {
+    const travelDate = node("time", date(point.date), "boarding-date");
+    travelDate.dateTime = point.date;
+    endpoint.append(travelDate);
+  }
   return endpoint;
 }
 
@@ -271,59 +274,161 @@ function boardingPass(leg) {
   const isFerry = mode === "ferry";
   const pass = node("article", "", "boarding-pass " + mode + "-ticket");
   pass.id = mode + "-" + leg.id;
-  const body = node("div", "", "boarding-main");
+  const face = node("div", "", "boarding-face");
   const band = node("div", "", "boarding-band");
   const ticketLabel = isFlight ? "登机牌" : [isFerry ? "船票" : "火车票", leg.direction].filter(Boolean).join(" · ");
   band.append(node("strong", ticketLabel));
   const service = isFlight ? [leg.airline, leg.flightNumber] : [leg.operator, isFerry ? leg.vessel : leg.trainNumber];
   text(band, "span", service.filter(Boolean).join(" · "));
   const route = node("div", "", "boarding-route");
-  const icon = node("span", isFlight ? "✈" : isFerry ? "🚢" : "🚆", "route-icon");
+  const icon = node("span", "→", "route-icon");
   icon.setAttribute("aria-hidden", "true");
   route.append(ticketEndpoint(isFlight ? "起飞" : "出发", leg.departure), icon, ticketEndpoint("抵达", leg.arrival));
-  body.append(band, route);
-  text(body, "p", [labels[leg.status], leg.notes].filter(Boolean).join(" · "), "pass-note");
 
-  const stub = node("div", "", "boarding-stub");
-  stub.setAttribute("aria-hidden", "true");
-  if (leg.departure.date) stub.append(dateLabel(leg.departure.date));
-  stub.append(node("span", "", "stub-print"));
-  pass.append(body, stub);
+  face.append(band, route);
+  if (leg.departure.date) {
+    const stubDate = dateLabel(leg.departure.date);
+    stubDate.className = "boarding-stub";
+    face.append(stubDate);
+  }
+  pass.append(face);
   return pass;
 }
 
-function roomKey(stay) {
-  const card = node("article", "", "room-key");
-  card.id = "stay-" + stay.id;
-  const face = node("div", "", "key-face");
-  const chip = node("span", "", "key-chip");
-  chip.setAttribute("aria-hidden", "true");
-  face.append(node("span", stay.city ? "房卡 · " + stay.city : "房卡", "card-kicker"), chip, node("h3", stay.name));
+function stayDetails(stay) {
   const sleeve = node("div", "", "key-sleeve");
-  const top = node("div", "", "key-sleeve-top");
-  text(top, "span", labels[stay.status], "badge " + stay.status);
-  text(top, "strong", nights(stay));
-  if (top.childElementCount) sleeve.append(top);
   const dates = node("div", "", "key-dates");
-  for (const [label, value] of [["入住", stay.checkIn], ["退房", stay.checkOut]]) {
+  for (const [label, value, position] of [["入住", stay.checkIn, "key-check-in"], ["退房", stay.checkOut, "key-check-out"]]) {
     if (!value) continue;
-    const field = node("div");
+    const field = node("div", "", position);
     field.append(node("span", label, "card-kicker"), dateLabel(value));
     dates.append(field);
   }
+  const stayMeta = node("div", "", "key-stay-meta");
+  text(stayMeta, "span", stay.city);
+  text(stayMeta, "strong", nights(stay), "key-nights");
+  if (stayMeta.childElementCount) dates.append(stayMeta);
   if (dates.childElementCount) sleeve.append(dates);
-  text(sleeve, "address", stay.address);
-  text(sleeve, "p", stay.notes);
-  const links = node("div", "", "key-links");
-  if (stay.url && /^https:\/\//i.test(stay.url)) links.append(link("住宿详情", stay.url));
+
+  const location = node("div", "", "key-location");
+  text(location, "address", stay.address, "key-address");
   if (stay.address) {
-    links.append(link("打开地图", "https://www.google.com/maps/search/?api=1&query=" +
-      encodeURIComponent(stay.name + " " + stay.address)));
+    const map = link("", "https://www.google.com/maps/search/?api=1&query=" +
+      encodeURIComponent(stay.name + " " + stay.address));
+    map.className = "key-map-link";
+    map.setAttribute("aria-label", "打开地图");
+    map.title = "打开地图";
+    location.append(map);
   }
-  if (links.childElementCount) sleeve.append(links);
-  card.append(face);
-  if (sleeve.childElementCount) card.append(sleeve);
-  return card;
+  if (location.childElementCount) sleeve.append(location);
+  return sleeve;
+}
+
+function roomKeys(stays) {
+  const holder = node("div", "", "room-key");
+  holder.id = "stays";
+  holder.setAttribute("role", "region");
+  holder.setAttribute("aria-label", "住宿");
+  const stack = node("div", "", "key-cards");
+  stack.setAttribute("role", "tablist");
+  stack.setAttribute("aria-label", "选择住宿");
+  stack.setAttribute("aria-orientation", "vertical");
+  const panel = node("div");
+  panel.id = "stay-details";
+  panel.setAttribute("role", "tabpanel");
+  panel.tabIndex = 0;
+  const shell = node("div", "", "key-shell");
+  const artwork = node("img", "", "key-art");
+  artwork.src = "assets/room-key-sleeve.webp?v=5";
+  artwork.alt = "";
+  artwork.width = 1285;
+  artwork.height = 499;
+  shell.append(artwork);
+  const tabs = stays.map((stay, index) => {
+    const tab = node("button", "", index % 2 ? "key-face key-face-brick" : "key-face");
+    tab.append(node("span", stay.name, "key-name"));
+    tab.type = "button";
+    tab.id = "stay-" + stay.id;
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", panel.id);
+    return tab;
+  });
+
+  let motion = [];
+  function show(tab) {
+    tabs.forEach(card => card.setAttribute("aria-selected", String(card === tab)));
+    panel.setAttribute("aria-labelledby", tab.id);
+    shell.replaceChildren(artwork, stayDetails(stays[tabs.indexOf(tab)]));
+  }
+
+  function setTabStop(tab) {
+    tabs.forEach(card => { card.tabIndex = card === tab ? 0 : -1; });
+  }
+
+  function select(tab, animate) {
+    setTabStop(tab);
+    if (tab === stack.lastElementChild && (animate || !motion.length)) return;
+
+    motion.forEach(animation => animation.cancel());
+    motion = [];
+    stack.classList.remove("key-cards-moving");
+    const shouldAnimate = animate && typeof tab.animate === "function" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const previous = shouldAnimate
+      ? Array.from(stack.children, card => [card, card.getBoundingClientRect()])
+      : [];
+    const focused = document.activeElement === tab;
+    stack.append(tab);
+    if (focused) tab.focus({ preventScroll: true });
+
+    if (!shouldAnimate) {
+      show(tab);
+      return;
+    }
+
+    stack.classList.add("key-cards-moving");
+    const animations = previous.map(([card, start]) => {
+      const end = card.getBoundingClientRect();
+      const x = start.left - end.left;
+      const y = start.top - end.top;
+      const frames = [{ transform: `translate(${x}px, ${y}px)` }];
+      if (card === tab) {
+        frames.push({ transform: `translate(${x}px, ${y - 7}px)`, offset: .24 });
+      }
+      frames.push({ transform: "none" });
+      return card.animate(frames, { duration: 300, easing: "cubic-bezier(.22, .7, .3, 1)" });
+    });
+    motion = animations;
+    Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
+      if (motion !== animations) return;
+      motion = [];
+      stack.classList.remove("key-cards-moving");
+      show(tab);
+    });
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener("click", event => select(tab, event.isTrusted));
+    tab.addEventListener("keydown", event => {
+      const order = Array.from(stack.children);
+      const index = order.indexOf(tab);
+      let next;
+      if (event.key === "ArrowDown") next = (index + 1) % order.length;
+      else if (event.key === "ArrowUp") next = (index + order.length - 1) % order.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = order.length - 1;
+      else return;
+      event.preventDefault();
+      setTabStop(order[next]);
+      order[next].focus();
+    });
+  });
+  stack.append(...tabs.slice(1), tabs[0]);
+  panel.append(shell);
+  holder.append(stack, panel);
+  setTabStop(tabs[0]);
+  show(tabs[0]);
+  return holder;
 }
 
 function ticket(parent, id, label, caption, content) {
@@ -344,6 +449,7 @@ function openTripAnchor() {
   const mode = legacyTicketGroups.get(id);
   const target = document.getElementById(id) || (mode && document.querySelector("#tickets ." + mode + "-ticket"));
   if (!target || !target.closest(".notebook")) return;
+  if (target.matches(".key-face")) target.click();
   for (let ancestor = target; ancestor; ancestor = ancestor.parentElement) {
     if (ancestor instanceof HTMLDetailsElement) ancestor.open = true;
   }
@@ -353,14 +459,6 @@ function openTripAnchor() {
 window.addEventListener("hashchange", openTripAnchor);
 
 function decorateCover(header, trip) {
-  const background = assetUrl(trip.coverBackground);
-  if (background) {
-    header.classList.add("illustrated-cover");
-    const wash = node("img", "", "cover-wash");
-    wash.src = background;
-    wash.alt = "";
-    header.append(wash);
-  }
   const artwork = assetUrl(trip.postcardArtwork);
   if (artwork) {
     const illustration = node("div", "", "cover-illustration");
@@ -371,12 +469,10 @@ function decorateCover(header, trip) {
     header.append(illustration);
     return;
   }
-  if (!background) {
-    const coverPhoto = photo(trip, trip.featuredPhotoIds?.[0]);
-    if (coverPhoto) {
-      coverPhoto.classList.add("postcard");
-      header.append(coverPhoto);
-    }
+  const coverPhoto = photo(trip, trip.featuredPhotoIds?.[0]);
+  if (coverPhoto) {
+    coverPhoto.classList.add("postcard");
+    header.append(coverPhoto);
   }
 }
 
@@ -394,7 +490,8 @@ function renderTrip(container, trip) {
   main.append(header);
   gallery(main, trip, trip.featuredPhotoIds, true);
 
-  const tickets = node("div", "", "ticket-row");
+  const layout = node("div", "", "trip-layout");
+  const tickets = node("div", "", "trip-tickets");
   const transport = trip.transport ?? [];
   const legs = transport.filter(entry => entry.mode && entry.departure && entry.arrival);
   for (const [collection, mode] of legacyTicketGroups) {
@@ -424,18 +521,11 @@ function renderTrip(container, trip) {
     tickets.append(passes);
   }
 
-  if (trip.stays?.length) {
-    const keys = node("div", "", "key-stack");
-    keys.id = "stays";
-    keys.setAttribute("role", "region");
-    keys.setAttribute("aria-label", "住宿");
-    keys.append(...trip.stays.map(roomKey));
-    tickets.append(keys);
-  }
+  if (trip.stays?.length) tickets.append(roomKeys(trip.stays));
 
-  if (tickets.childElementCount) main.append(tickets);
+  if (tickets.childElementCount) layout.append(tickets);
 
-  const plan = section(main, "plan", "逐日行程");
+  const plan = section(layout, "plan", "逐日行程");
   plan.firstElementChild.append(node("span", trip.days.length + " 天", "day-count"));
   trip.days.forEach((day, index) => {
     const dayNumber = index + 1;
@@ -468,6 +558,7 @@ function renderTrip(container, trip) {
     plan.append(entry);
   });
 
+  main.append(layout);
   preparation(main, trip, transportInTicket ? [] : transportNotes);
   container.replaceChildren(main);
   openTripAnchor();

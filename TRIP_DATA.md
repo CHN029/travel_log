@@ -18,9 +18,7 @@ with `./?trip=<id>`.
 | `dates` | object | `start` and `end` dates, inclusive. Supply both when known, including for a single-day trip. Trip preparation is hidden after the end date. |
 | `places` | array of strings | Main destinations in travel order. |
 | `summary` | string | Short introduction for the overview. |
-| `coverBackground` | string | Optional site-relative SVG path for art behind the cover text. |
 | `postcardArtwork` | string | Optional site-relative image path for the home-page postcard and trip header. Takes precedence over the featured photo in both placements. See the [postcard artwork guide](TRIP_POSTCARDS.md). |
-| `emblem` | string | Optional site-relative SVG path for a saved trip emblem. The current layout uses postcard illustrations. See the [trip emblem guide](TRIP_EMBLEMS.md). |
 | `photos` | array of photo objects | One record per image used anywhere in the trip. |
 | `featuredPhotoIds` | array of strings | Photo IDs in trip-carousel order. The first can serve as the trip-list cover. |
 | `stays` | array of stay objects | One object per stay, even when it spans several days. |
