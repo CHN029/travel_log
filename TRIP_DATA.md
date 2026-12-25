@@ -25,6 +25,18 @@ with `./?trip=<id>`.
 | `transport` | array of ticket objects or items | Use `mode` for flight, train, and ferry tickets. Leave it out for general notes such as transfers or car hire. |
 | `checklist` | array of items | Packing, bookings still to make, or other things to check. |
 | `notes` | array of items | Trip-wide advice or memories. |
+| `history` | object | Optional historical timeline, displayed below the daily itinerary. |
+
+## Historical timeline
+
+Set `history.periods` in chronological display order. Each period has a
+`range` and `title`, and can include a `name` (alternate-language name),
+`summary` (historical context), `architecture` (architectural features),
+`wikipedia` (an English Wikipedia article URL), and `visits`.
+Each visit has a `title` and can include `details`
+and `date` (`YYYY-MM-DD` matching a day of the trip for a link to that day).
+The timeline can also have a closing `note` and a `sources`
+array of objects with `title` and public HTTPS `url`.
 
 ## Days and activities
 

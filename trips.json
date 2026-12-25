@@ -14,6 +14,129 @@
         "马拉喀什"
       ],
       "summary": "沿着大西洋海岸走进老城与红土庭院，再去高阿特拉斯山脉看看山谷与村落。",
+      "history": {
+        "periods": [
+          {
+            "range": "古代至罗马时期",
+            "title": "古城 Sala",
+            "visits": [
+              { "title": "拉巴特 · 舍拉遗址", "date": "2026-12-28", "details": "先看罗马时期的古城遗迹。马林王朝后来在同一处修建王陵。" }
+            ]
+          },
+          {
+            "range": "约 788–974 年",
+            "title": "伊德里斯王朝",
+            "name": "Idrisid",
+            "summary": "伊德里斯一世在沃吕比利斯一带建立政权，伊德里斯二世以非斯为都，推动了当地伊斯兰城市的发展。这次行程没有对应遗址。",
+            "architecture": "非斯早期的聚落围绕清真寺发展。卡鲁因清真寺始建于 9 世纪，后来历经扩建，现存建筑保留了多个时期的做法。",
+            "wikipedia": "https://en.wikipedia.org/wiki/Idrisid_dynasty"
+          },
+          {
+            "range": "11 世纪中叶–1147 年",
+            "title": "穆拉比特王朝",
+            "name": "Almoravid",
+            "summary": "兴起于撒哈拉西部的桑哈贾诸部，以马拉喀什为都，势力跨过直布罗陀海峡，进入伊比利亚的安达卢斯。",
+            "architecture": "安达卢斯工艺传入马格里布，细密的灰泥雕花与多瓣拱常见于重要建筑。马拉喀什的小穹顶可以近看这些细节。",
+            "wikipedia": "https://en.wikipedia.org/wiki/Almoravid_dynasty",
+            "visits": [
+              { "title": "马拉喀什 · 穆拉比特穹顶", "date": "2026-12-31", "details": "12 世纪初的建筑，抬头可看灰泥穹顶。隔壁的本·优素福神学院现存建筑晚了约四百年。" }
+            ]
+          },
+          {
+            "range": "1147–1269 年",
+            "title": "穆瓦希德王朝",
+            "name": "Almohad",
+            "summary": "改革运动兴起于高阿特拉斯山，1147 年攻下马拉喀什，随后建立横跨马格里布与安达卢斯的哈里发国。",
+            "architecture": "方形宣礼塔和厚重的城门很醒目，塔身多以几何纹样和拱形盲龛装饰。拉巴特的哈桑塔与马拉喀什的库图比亚塔适合放在一起看。",
+            "wikipedia": "https://en.wikipedia.org/wiki/Almohad_Caliphate",
+            "visits": [
+              { "title": "拉巴特 · 哈桑塔、乌达雅堡城门、Bab El Had", "date": "2026-12-27", "details": "从城门到未完工的清真寺宣礼塔，可以看到 12 世纪的都城规划。" },
+              { "title": "马拉喀什 · 库图比亚清真寺、Bab Agnaou", "date": "2026-12-30", "details": "看清真寺外观和进入王城的石门。库图比亚的宣礼塔可以和拉巴特的哈桑塔对照。" }
+            ]
+          },
+          {
+            "range": "13 世纪–1465 年",
+            "title": "马林王朝",
+            "name": "Marinid",
+            "summary": "泽纳塔部族建立的王朝以非斯为都，营建非斯新城，并资助了多所宗教学校。",
+            "architecture": "神学院常以庭院为中心，装饰从墙脚往上依次可见拼砖、灰泥雕花和雪松木雕。拉巴特的舍拉则保留了城墙与王陵。",
+            "wikipedia": "https://en.wikipedia.org/wiki/Marinid_dynasty",
+            "visits": [
+              { "title": "拉巴特 · 舍拉王陵", "date": "2026-12-28", "details": "1285 年始建，1339 年增筑围墙。当天的历史与文明博物馆可与舍拉一起看。" }
+            ]
+          },
+          {
+            "range": "约 1472–1554 年",
+            "title": "瓦塔斯王朝",
+            "name": "Wattasid",
+            "summary": "原为马林王朝的权臣，掌权后仍以非斯为中心。葡萄牙占据部分沿海据点，南部的萨阿德势力同时兴起。这次行程没有对应遗址。",
+            "architecture": "非斯大体沿用马林时期的城市格局和建筑传统。现存遗迹较少，较难辨认出鲜明的独立风格。",
+            "wikipedia": "https://en.wikipedia.org/wiki/Wattasid_dynasty"
+          },
+          {
+            "range": "16 世纪–1659 年",
+            "title": "萨阿德王朝",
+            "name": "Saadian",
+            "summary": "从摩洛哥南部兴起，以马拉喀什为都。艾哈迈德·曼苏尔在位时大兴营建，巴迪宫和王陵都留下了这一时期的宫廷面貌。",
+            "architecture": "大庭院与水池组织宫殿空间，王陵则把拼砖、雕花灰泥、蜂窝拱饰和大理石柱集中在室内。",
+            "wikipedia": "https://en.wikipedia.org/wiki/Saadi_Sultanate",
+            "visits": [
+              { "title": "马拉喀什 · 巴迪宫、萨阿德王陵、梅拉赫犹太区", "date": "2026-12-30", "details": "看宫殿遗址和王陵，再到王朝时期划设的犹太区，顺路走访拉扎马犹太会堂。" },
+              { "title": "马拉喀什 · 本·优素福神学院", "date": "2026-12-31", "details": "现存建筑建于 1564–1565 年，同一天可以和穆拉比特穹顶对照。" }
+            ]
+          },
+          {
+            "range": "17 世纪后半叶至今",
+            "title": "阿拉维王朝",
+            "name": "Alaouite",
+            "summary": "从东南部的塔菲拉勒特兴起，17 世纪后半叶逐步统一摩洛哥。1956 年独立后延续至今。",
+            "architecture": "各时期面貌不同。19 世纪的巴伊亚宫以层层相连的庭院、花园与彩绘木天花为特色，现代王室建筑则在更大的尺度上延续拼砖、灰泥雕刻和木作。",
+            "wikipedia": "https://en.wikipedia.org/wiki/Alawi_Sultanate",
+            "visits": [
+              { "title": "拉巴特 · 乌达雅堡旧王室行宫", "date": "2026-12-27", "details": "可选参观的国家珠宝博物馆就在这座 17 世纪的行宫里。" },
+              { "title": "马拉喀什 · 巴伊亚宫", "date": "2026-12-30", "details": "19 世纪后半叶兴建的宅邸，庭院和房间随两代大臣陆续扩建。" },
+              { "title": "马拉喀什 · 秘密花园", "date": "2026-12-31", "details": "原址可追溯至萨阿德时期，今天看到的院落格局主要来自 19 世纪的重建。" }
+            ]
+          },
+          {
+            "range": "1912–1956 年",
+            "title": "保护国时期",
+            "summary": "阿拉维王朝延续。",
+            "visits": [
+              { "title": "拉巴特 · 安达卢西亚花园、法式新城", "date": "2026-12-27", "details": "花园在保护国时期修建。走过乌达雅堡城门、旧行宫和花园，就能看到三个时期。" }
+            ]
+          },
+          {
+            "range": "1956 年独立后",
+            "title": "现代摩洛哥",
+            "summary": "阿拉维王朝延续。",
+            "visits": [
+              { "title": "拉巴特 · 穆罕默德五世陵", "date": "2026-12-27", "details": "1962–1971 年建造，和 12 世纪的哈桑塔同在一个广场。" },
+              { "title": "卡萨布兰卡 · 哈桑二世清真寺", "date": "2026-12-26", "details": "1993 年启用，可以在旅程第一天看现代摩洛哥如何延续传统工艺。" }
+            ]
+          }
+        ],
+        "note": "有两站看的是延续至今的生活。12/29 的伊姆利勒和高阿特拉斯山村能看到阿马齐格人的山地生活，12/30 的杰马夫纳广场可以早晚各去一次，看白天的市集怎样变成夜间的饮食和表演空间。",
+        "sources": [
+          { "title": "摩洛哥国家旅游局 · 王朝沿革", "url": "https://www.visitmorocco.com/en/discover-morocco/dynastic-history-of-morocco" },
+          { "title": "西地中海王朝年表", "url": "https://api.pageplace.de/preview/DT0400.9780190624569_A30389028/preview-9780190624569_A30389028.pdf#page=11" },
+          { "title": "UNESCO · 拉巴特世界遗产", "url": "https://whc.unesco.org/en/list/1401/" },
+          { "title": "拉巴特文化遗产基金会", "url": "https://fspcrabat.ma/en/rabat-world-heritage/" },
+          { "title": "舍拉考古遗址 · 马林王陵", "url": "https://www.chellah.site/en/visit-chellah/the-site/the-marinid-necropolis/" },
+          { "title": "UNESCO · 马拉喀什申遗档案", "url": "https://whc.unesco.org/document/258" },
+          { "title": "大都会艺术博物馆 · 穆拉比特与穆瓦希德艺术", "url": "https://www.metmuseum.org/essays/the-art-of-the-almoravid-and-almohad-periods-ca-1062-1269" },
+          { "title": "Discover Islamic Art · 卡鲁因清真寺", "url": "https://islamicart.museumwnf.org/database_item.php?id=monument%3BISL%3Bma%3BMon01%3B1%3Ben&pageD=N" },
+          { "title": "Archnet · 非斯布·伊纳尼亚神学院", "url": "https://www.archnet.org/sites/1725" },
+          { "title": "非斯建筑研究 · 马林与瓦塔斯时期", "url": "https://etheses.whiterose.ac.uk/id/eprint/348/1/uk_bl_ethos_426809.pdf#page=23" },
+          { "title": "Archnet · 库图比亚清真寺", "url": "https://www.archnet.org/sites/1741" },
+          { "title": "Archnet · 本·优素福神学院", "url": "https://next.archnet.org/sites/2160" },
+          { "title": "Archnet · 巴伊亚宫", "url": "https://next.archnet.org/sites/2843" },
+          { "title": "秘密花园 · 历史沿革", "url": "https://www.lejardinsecretmarrakech.com/en/element/history/3/" },
+          { "title": "拉巴特旅游局 · 穆罕默德五世陵", "url": "https://www.visitrabat.com/lieux/le-mausolee-mohammed-v/" },
+          { "title": "哈桑二世清真寺基金会", "url": "https://www.fmh2.ma/en/node/568" },
+          { "title": "UNESCO · 杰马夫纳广场", "url": "https://ich.unesco.org/en/RL/cultural-space-of-jemaa-el-fna-square-00014" }
+        ]
+      },
       "days": [
         {
           "date": "2026-12-26",

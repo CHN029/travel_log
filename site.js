@@ -476,6 +476,66 @@ function decorateCover(header, trip) {
   }
 }
 
+function renderHistory(main, { history, days }) {
+  const timeline = section(main, "history", "摩洛哥王朝时间线");
+  timeline.classList.add("history-sheet");
+  const dayAnchors = new Map(days.map((day, index) => [day.date, "#day-" + (index + 1)]));
+  const periods = node("ol", "", "history-periods");
+  periods.setAttribute("role", "list");
+  for (const period of history.periods) {
+    const item = node("li", "", "history-period");
+    const content = node("div", "", "history-period-content");
+    const heading = node("h3", period.title);
+    text(heading, "span", period.name, "history-period-name");
+    content.append(heading);
+    for (const [label, description] of [
+      [period.architecture ? "时代简述" : "", period.summary],
+      ["建筑特色", period.architecture]
+    ]) {
+      if (!description) continue;
+      const paragraph = node("p", "", "history-context");
+      text(paragraph, "strong", label, "history-context-label");
+      paragraph.append(description);
+      content.append(paragraph);
+    }
+    if (period.wikipedia) {
+      const reference = link("维基百科（英文）", period.wikipedia);
+      reference.className = "history-wikipedia";
+      reference.setAttribute("aria-label", period.title + " · 维基百科（英文）");
+      content.append(reference);
+    }
+    for (const visit of period.visits ?? []) {
+      const stop = node("p", "", "history-stop");
+      stop.append(node("strong", visit.title));
+      const href = dayAnchors.get(visit.date);
+      if (href) {
+        const dayLink = link(Number(visit.date.slice(5, 7)) + "/" + Number(visit.date.slice(8)), href);
+        dayLink.className = "history-date-link";
+        dayLink.setAttribute("aria-label", "查看" + date(visit.date) + "行程");
+        stop.append(dayLink);
+      }
+      text(stop, "span", visit.details, "history-stop-detail");
+      content.append(stop);
+    }
+    item.append(node("span", period.range, "history-range"), content);
+    periods.append(item);
+  }
+  timeline.append(periods);
+  text(timeline, "p", history.note, "history-context history-note");
+
+  if (history.sources?.length) {
+    const sources = node("details", "", "history-sources");
+    const links = node("ul");
+    for (const source of history.sources) {
+      const item = node("li");
+      item.append(link(source.title, source.url));
+      links.append(item);
+    }
+    sources.append(node("summary", "历史资料来源"), links);
+    timeline.append(sources);
+  }
+}
+
 function renderTrip(container, trip) {
   document.title = trip.title + " · 任意东西";
   const main = node("main", "", "notebook");
@@ -485,6 +545,12 @@ function renderTrip(container, trip) {
   text(title, "p", dateRange(trip.dates?.start, trip.dates?.end), "date-stamp");
   text(title, "p", trip.places?.join(" · "), "cover-route");
   text(title, "p", trip.summary, "cover-summary");
+  const hasHistory = Boolean(trip.history?.periods?.length);
+  if (hasHistory) {
+    const historyLink = link("王朝时间线 ↓", "#history");
+    historyLink.className = "cover-history-link";
+    title.append(historyLink);
+  }
   header.append(title);
   decorateCover(header, trip);
   main.append(header);
@@ -559,6 +625,7 @@ function renderTrip(container, trip) {
   });
 
   main.append(layout);
+  if (hasHistory) renderHistory(main, trip);
   preparation(main, trip, transportInTicket ? [] : transportNotes);
   container.replaceChildren(main);
   openTripAnchor();
